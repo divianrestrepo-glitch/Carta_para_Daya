@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#354e47">
+<title>En algún lugar, te espero</title>
+<style>
+:root{--ink:#453c45;--cream:#fff5dc;--paper:#fff8e8;--rose:#bd6179;--green:#476d58;--shadow:#533f4c75}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;width:100%;overflow:hidden}
+body{font-family:Georgia,'Times New Roman',serif;background:#253e37;color:var(--ink);touch-action:none}
+button,input{font:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible{outline:3px solid #efbf83;outline-offset:3px}
+#app{height:100dvh;width:100%;position:relative;display:grid;place-items:center;background:#25423b;overflow:hidden}
+canvas{image-rendering:pixelated;image-rendering:crisp-edges}
+#scene{width:100%;height:100%;object-fit:contain;background:#213b32}
+.screen{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:20px;background:#0e2a2366}
+.screen.on{display:flex}
+.card{width:min(100%,490px);padding:clamp(22px,5vw,38px);text-align:center;background:var(--cream);border:3px solid #967852;outline:2px solid #ffe9bb;box-shadow:0 8px 0 #493f38a0,0 18px 55px #16282070;border-radius:10px}
+.pixel{font-family:ui-monospace,'Courier New',monospace;font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.eyebrow{color:#8b635e;margin:0 0 16px}
+h1{font-size:clamp(36px,7vw,58px);line-height:.98;letter-spacing:-.065em;margin:8px 0 20px;color:#405a46;font-weight:normal}
+h2{font-size:32px;letter-spacing:-.05em;color:#405a46;margin:0 0 10px;font-weight:normal}
+p{line-height:1.5}
+#start .card{padding:44px 35px 36px;max-width:455px}
+.sub{font-size:17px;color:#77635e;margin:5px auto 26px;max-width:290px}
+.startBtn,.primary{background:var(--green);border:2px solid #2c4f3c;color:#fff6df;border-radius:4px;box-shadow:0 4px 0 #2b493a;padding:13px 24px;font-family:ui-monospace,monospace;font-weight:bold;letter-spacing:.04em}
+.startBtn:hover,.primary:hover{background:#567f62}.startBtn:active,.primary:active{transform:translateY(3px);box-shadow:0 1px 0 #2b493a}
+.secondary{display:inline-block;border:0;background:none;color:#806367;text-decoration:underline;padding:10px}
+.flowerline{color:#b77881;font-size:19px;letter-spacing:.35em;margin:18px 0}
+#customize .card{width:min(100%,580px);max-height:95dvh;overflow:auto;touch-action:pan-y}
+.custom-grid{display:grid;grid-template-columns:112px 1fr;gap:18px;text-align:left;align-items:start}
+.preview-wrap{background:#bcd1a7;border:2px solid #7d9e78;min-height:135px;border-radius:6px;display:grid;align-content:center;justify-items:center;padding:8px}
+#preview{width:80px;height:112px}
+.options{display:grid;gap:10px}.option{display:grid;gap:5px}.option>label{font-size:12px;font-family:ui-monospace,monospace;color:#735d60;font-weight:700}
+.name-input{border:1px solid #b5a18b;background:#fffdf2;border-radius:4px;padding:7px 10px;width:100%;color:#4e4147}
+.swatches{display:flex;flex-wrap:wrap;gap:6px}
+.swatch{width:25px;height:25px;border:2px solid #fff8e8;box-shadow:0 0 0 1px #b09b89;border-radius:4px;background:var(--color)}
+.swatch.selected{box-shadow:0 0 0 2px #486a53;transform:scale(1.04)}
+.style-row{display:flex;gap:5px;flex-wrap:wrap}
+.choice{padding:5px 8px;background:#f4e5c7;border:1px solid #d0b996;border-radius:4px;color:#6a5154;font-size:13px}
+.choice.selected{background:#dce2bd;border-color:#6e8b65;color:#345340}
+.actions{margin-top:24px;display:flex;justify-content:center;align-items:center;gap:10px}
+#hud{position:absolute;top:0;left:0;right:0;padding:max(12px,env(safe-area-inset-top)) 14px 14px;display:none;justify-content:space-between;align-items:flex-start;pointer-events:none}
+#hud.on{display:flex}.hudBox{background:#fff3dceF;color:#4f5140;border:2px solid #bda071;box-shadow:0 3px 0 #4b463f60;border-radius:5px;padding:9px 12px;font-size:12px;font-family:ui-monospace,monospace}
+#progress{line-height:1.7}
+#menuBtn{pointer-events:auto;background:#fff3dc;color:#4f5140;border:2px solid #bda071;box-shadow:0 3px 0 #4b463f60;padding:8px 10px;border-radius:5px}
+#hint{position:absolute;left:50%;transform:translateX(-50%);bottom:12px;padding:7px 13px;background:#263f36dc;color:#ffefca;border:1px solid #e5d1a070;border-radius:5px;font:12px ui-monospace,monospace;white-space:nowrap;display:none;pointer-events:none;text-align:center;max-width:95%;white-space:normal}
+#hint.on{display:block}
+#dialog{position:absolute;z-index:10;inset:auto 12px max(12px,env(safe-area-inset-bottom)) 12px;margin:0 auto;width:min(calc(100% - 24px),720px);background:#fff5df;border:3px solid #8a7256;outline:2px solid #f9e1aa;box-shadow:0 6px 0 #2f453c90;border-radius:8px;padding:20px 22px 15px;display:none;touch-action:pan-y}
+#dialog.on{display:block}
+#dialogTitle{font:700 12px ui-monospace,monospace;color:#99705c;text-transform:uppercase;letter-spacing:.12em;margin-bottom:9px}
+#dialogText{font-size:clamp(18px,4vw,25px);line-height:1.42;min-height:2.8em;color:#54434e;white-space:pre-wrap}
+#dialog .foot{display:flex;justify-content:flex-end;align-items:center;margin-top:9px}
+#next{border:0;background:none;color:#53775a;font:700 13px ui-monospace,monospace;padding:8px 0 8px 12px}
+#letter{z-index:20;background:#172f29bb;touch-action:pan-y;padding:16px}
+.letter-card{position:relative;max-width:560px;max-height:90dvh;overflow:auto;touch-action:pan-y;background:#fff9e8;border:1px solid #d3bc91;outline:5px double #f6e1bb;border-radius:3px;box-shadow:0 16px 60px #102a2299;padding:32px clamp(20px,5vw,42px) 28px;text-align:left}
+.letter-card h2{font-size:40px;margin:6px 0 21px}.letter-card p{font-size:18px;white-space:pre-wrap}
+.letter-card .signature{font-style:italic;text-align:right;color:#a36178}
+.letter-card .primary{display:block;margin:24px auto 5px}
+#touch{display:none;position:absolute;bottom:max(12px,env(safe-area-inset-bottom));left:12px;right:12px;justify-content:space-between;align-items:end;pointer-events:none}
+.dpad{display:grid;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(3,44px);gap:2px}.ctrl{pointer-events:auto;touch-action:none;border:2px solid #fff4dd9e;background:#314f43bc;color:white;border-radius:8px;font-size:20px;font-family:monospace;user-select:none}
+#action{font:700 12px ui-monospace,monospace;border-radius:50%;width:66px;height:66px;background:#916578de}
+.ctrl:active{background:#71977b}
+#pause{z-index:15}.help{font-family:ui-monospace,monospace;font-size:13px;color:#766260}
+@media(pointer:coarse),(max-width:740px){#touch.on{display:flex}#hint.on{bottom:154px;font-size:11px}#dialog{bottom:max(10px,env(safe-area-inset-bottom))}.card{padding:24px 20px}.hudBox{font-size:10px;padding:6px 8px}}
+@media(max-width:390px){.custom-grid{grid-template-columns:82px 1fr;gap:12px}.preview-wrap{min-height:126px}#preview{width:64px;height:96px}.swatch{width:21px;height:21px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="app">
+ <canvas id="scene" width="480" height="320" aria-label="Pradera de flores interactiva"></canvas>
+ <section id="start" class="screen on" aria-label="Inicio"><div class="card">
+  <div class="pixel eyebrow">Un pequeño juego · 2026</div>
+  <div class="flowerline">✿ · ✧ · ✿</div><h1>En algún lugar,<br>te espero.</h1>
+  <p class="sub">Hay un camino entre las flores.<br>¿A dónde te llevará?</p>
+  <button id="startBtn" class="startBtn">Comenzar →</button>
+  <div><button id="helpBtn" class="secondary">Cómo jugar</button></div>
+ </div></section>
+ <section id="customize" class="screen" aria-label="Personalizar personaje"><div class="card">
+  <p class="pixel eyebrow">Antes de salir</p><h2>Así eres tú</h2><p class="sub">Haz que el personaje se parezca a ti.</p>
+  <div class="custom-grid">
+   <div class="preview-wrap"><canvas id="preview" width="40" height="56" aria-label="Vista previa de tu personaje"></canvas><span class="pixel" style="font-size:9px;color:#4d6850">Vista previa</span></div>
+   <div class="options">
+    <div class="option"><label for="name">Nombre</label><input id="name" class="name-input" maxlength="20" autocomplete="off" value="Daya"></div>
+    <div class="option"><label>Tono de piel</label><div class="swatches" id="skin"></div></div>
+    <div class="option"><label>Cabello</label><div class="swatches" id="hair"></div></div>
+    <div class="option"><label>Peinado</label><div class="style-row" id="hairStyle"></div></div>
+    <div class="option"><label>Ropa</label><div class="swatches" id="clothes"></div></div>
+   </div>
+  </div>
+  <div class="actions"><button class="secondary" id="backBtn">Volver</button><button class="primary" id="playBtn">Iniciar aventura →</button></div>
+ </div></section>
+ <div id="hud"><div id="progress" class="hudBox"></div><button id="menuBtn" aria-label="Pausar juego">Ⅱ</button></div>
+ <div id="hint"></div>
+ <div id="touch" aria-label="Controles táctiles"><div class="dpad">
+  <div></div><button class="ctrl" data-key="ArrowUp" aria-label="Arriba">↑</button><div></div>
+  <button class="ctrl" data-key="ArrowLeft" aria-label="Izquierda">←</button><div></div><button class="ctrl" data-key="ArrowRight" aria-label="Derecha">→</button>
+  <div></div><button class="ctrl" data-key="ArrowDown" aria-label="Abajo">↓</button><div></div>
+ </div><button id="action" class="ctrl">LEER</button></div>
+ <div id="dialog" role="dialog" aria-live="polite"><div id="dialogTitle"></div><div id="dialogText"></div><div class="foot"><button id="next">Continuar ▸</button></div></div>
+ <section id="letter" class="screen" aria-label="Carta final"><article class="letter-card">
+  <div class="pixel eyebrow">31 de diciembre · 2026</div><h2>Para <span id="letterName">Daya</span>,</h2><div id="letterBody"></div><p id="signature" class="signature"></p>
+  <button id="closeLetter" class="primary">Volver al picnic ♡</button>
+ </article></section>
+ <section id="pause" class="screen"><div class="card"><h2>Un momentito</h2><p class="help">Camina con las flechas, WASD o los controles táctiles. Acércate a los carteles para leerlos. Sigue el sendero.</p><button id="resumeBtn" class="primary">Continuar</button><br><button class="secondary" id="resetBtn">Volver al inicio</button></div></section>
+</div>
+<script>
+"use strict";
+// ===== TEXTOS PROVISIONALES: sustituir aquí antes de compartir el juego =====
+const CONTENT = {
+ signs:[
+  "Hola, Daya. Qué bonito que hayas llegado hasta aquí.",
+  "A veces, un encuentro inesperado hace que todo un año tenga algo especial.",
+  "Hay pequeños momentos que merecen quedarse para siempre.",
+  "Ojalá el próximo año nos regale muchas más cosas bonitas.",
+  "Sigue caminando. Falta muy poquito.",
+  "Al final del sendero, alguien te está esperando."
+ ],
+ encounter:["¡Llegaste! Espero que hayas disfrutado el camino.","Quería regalarte un pequeño lugar antes de que terminara el año.","Tengo algo para ti. ♡"],
+ // Esto es un marcador de posición, no la carta definitiva.
+ letter:["Este espacio está reservado para la carta de fin de año. Se completará antes de compartir el juego."],
+ signature:"Con cariño, Divian"
+};
+// ===== JUEGO =====
+const $=id=>document.getElementById(id), C=$("scene"), ctx=C.getContext("2d"), pv=$("preview").getContext("2d");
+const W=768,H=1440,TILE=4; let VW=C.width,VH=C.height;
+function fitCanvas(){const ratio=window.innerWidth/window.innerHeight;if(ratio<1){VW=320;VH=Math.min(600,Math.round(320/ratio))}else{VH=320;VW=Math.min(640,Math.round(320*ratio))}C.width=VW;C.height=VH;ctx.imageSmoothingEnabled=false}
+fitCanvas();window.addEventListener("resize",fitCanvas);
+const pref={skin:"#b78158",hair:"#352a2e",clothes:"#b5779d",hairStyle:"Largo",name:"Daya"};
+const host={skin:"#a97651",hair:"#30252e",clothes:"#59445f",hairStyle:"Largo"};
+let phase="start",keys={},dialog=null,letterOpened=false,finished=false,pausedFrom="start",player={x:370,y:1320,dir:0},cam={x:0,y:H-VH},target=null,time=0,walk=0,last=0,read=new Set();
+let tracked=null;
+const pathPoints=[[340,1440],[355,1300],[300,1180],[410,1050],[470,920],[340,790],[285,660],[410,520],[445,390],[380,248],[380,180]];
+const signYs=[1240,1090,940,790,630,470];
+function pathX(y){for(let i=0;i<pathPoints.length-1;i++){let a=pathPoints[i],b=pathPoints[i+1];if(y<=a[1]&&y>=b[1]){let t=(a[1]-y)/(a[1]-b[1]);t=t*t*(3-2*t);return a[0]+(b[0]-a[0])*t}}return 380}
+const signs=signYs.map((y,i)=>({x:pathX(y)+(i%2?45:-45),y,i}));
+const picnic={x:390,y:255};
+function rng(seed){return ()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}}
+let rand=rng(65226);
+const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
+function rect(g,x,y,w,h,c){g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
+function oval(g,x,y,rx,ry,c){for(let j=-ry;j<=ry;j+=2){let ww=Math.floor(rx*Math.sqrt(Math.max(0,1-j*j/(ry*ry))));rect(g,x-ww,y+j,2*ww+1,2,c)}}
+function shadow(g,x,y,rx,ry){oval(g,x,y,rx,ry,"#426b5270")}
+function pixelBlob(g,x,y,rx,ry,col){for(let j=-ry;j<=ry;j+=4){const w=Math.floor(rx*Math.sqrt(Math.max(0,1-j*j/(ry*ry)))/4)*4;rect(g,x-w,y+j,w*2+4,4,col)}}
+function flower(g,x,y,color,phaseN=0){let sway=Math.sin(time*1.6+phaseN)>0?1:0;rect(g,x,y-5,1,6,"#486b4b");rect(g,x-2,y-2,3,1,"#6c9554");rect(g,x+sway-2,y-8,5,3,color);rect(g,x+sway-1,y-9,3,5,color);rect(g,x+sway,y-7,1,1,"#f9d88e")}
+const blades=[],flowers=[],rocks=[],shrubs=[],butterflies=[];
+const grassColors=["#9cbf7c","#a8c987","#8eae70","#bad298"];
+const flowerColors=["#f5d5de","#db9fc3","#f6e1aa","#ddc0ee","#fff1d0","#cb819f"];
+for(let i=0;i<5000;i++){
+ let x=rand()*W,y=rand()*H,dx=Math.abs(x-pathX(y));if(dx<39&&y>190)continue;
+ blades.push({x,y,c:grassColors[Math.floor(rand()*grassColors.length)],n:rand()});
+}
+for(let i=0;i<2350;i++){
+ let x=rand()*W,y=rand()*H; if(Math.abs(x-pathX(y))<41&&y>190||y<320&&Math.abs(x-390)<145)continue;
+ let cluster=Math.sin(x*.025)*Math.cos(y*.019);if(cluster<-.35&&rand()>.25)continue;
+ flowers.push({x,y,c:flowerColors[Math.floor(rand()*flowerColors.length)],p:rand()*6});
+}
+for(let i=0;i<75;i++){let x=rand()*W,y=rand()*H;if(Math.abs(x-pathX(y))>65&&!(y<345&&Math.abs(x-390)<150))rocks.push({x,y,s:2+rand()*5})}
+for(let i=0;i<95;i++){let x=rand()*W,y=rand()*H;if((x<65||x>W-65)&&Math.abs(x-pathX(y))>60)shrubs.push({x,y,r:10+Math.floor(rand()*13)})}
+for(let i=0;i<30;i++)butterflies.push({x:rand()*W,y:rand()*H,p:rand()*6,c:rand()>.5?"#ebacd0":"#fff1a7"});
+const ground=document.createElement("canvas");ground.width=W;ground.height=H;const gg=ground.getContext("2d");
+function paintGround(){
+ rect(gg,0,0,W,H,"#a9c689");
+ for(let y=0;y<H;y+=24)for(let x=0;x<W;x+=24){if(rand()>.7)rect(gg,x,y,24,24,rand()>.5?"#a6c386":"#adc98f")}
+ for(let y=176;y<H;y+=4){
+  let p=pathX(y),edge=4*Math.round((Math.sin(y*.095)+Math.cos(y*.061))*1.1);
+  rect(gg,p-42+edge,y,84+Math.sin(y*.05)*7,4,"#bac28b");
+  rect(gg,p-37+edge,y,74+Math.sin(y*.041)*6,4,"#dbc695");
+  rect(gg,p-31+edge,y,63+Math.sin(y*.039)*4,4,"#e6d4a8");
+  if(rand()>.4)rect(gg,p-25+rand()*49,y+1,2+rand()*4,1,"#cbb88e");
+ }
+ for(let b of blades){rect(gg,b.x,b.y,1,3,b.c);rect(gg,b.x-1,b.y+1,1,1,b.c);if(b.n>.6)rect(gg,b.x+1,b.y+2,2,1,b.c)}
+ for(let r of rocks){oval(gg,r.x,r.y,r.s+1,2,"#77927a");rect(gg,r.x-r.s,r.y-3,r.s*2,3,"#c1bdac");rect(gg,r.x-r.s+1,r.y-4,r.s,2,"#e5ddc7")}
+ for(let b of shrubs){shadow(gg,b.x,b.y+4,b.r,5);pixelBlob(gg,b.x,b.y,b.r,8,"#688d66");pixelBlob(gg,b.x-3,b.y-3,b.r-2,7,"#7da36d");rect(gg,b.x-4,b.y-5,4,2,"#a3bd7a")}
+ // Apertura de picnic
+ oval(gg,380,201,105,40,"#91ae76");oval(gg,380,246,85,35,"#b6cd91");
+}
+paintGround();
+function sprite(g,x,y,a,dir=0,step=0,sitting=false,scale=1){
+ g.save();g.translate(Math.round(x),Math.round(y));g.scale(scale,scale);
+ if(!sitting)shadow(g,0,0,8,3);else shadow(g,0,1,10,4);
+ const outline="#4e4147",skin=a.skin,hair=a.hair,shirt=a.clothes,leg=sitting?0:Math.round(step);
+ // Pelo trasero y silueta
+ if(a.hairStyle==="Largo"){rect(g,-7,-28,14,18,outline);rect(g,-6,-28,12,17,hair)}
+ if(a.hairStyle==="Coletas"){rect(g,-10,-21,4,11,hair);rect(g,6,-21,4,11,hair)}
+ // Zapatos / patas
+ if(sitting){rect(g,-8,-4,7,4,outline);rect(g,2,-4,7,4,outline);rect(g,-7,-5,6,3,"#74615b");rect(g,2,-5,6,3,"#74615b")}
+ else{rect(g,-5,-7+leg,4,7,outline);rect(g,1,-7-leg,4,7,outline);rect(g,-5,-2+leg,4,2,"#715a57");rect(g,1,-2-leg,4,2,"#715a57")}
+ // Cuerpo, brazos
+ rect(g,-6,-17,12,12,outline);rect(g,-5,-16,10,10,shirt);rect(g,-4,-15,8,2,"#ffffff38");rect(g,-7,-15,2,9,skin);rect(g,5,-15,2,9,skin);
+ rect(g,-6,-22,12,5,skin);
+ // Cabeza compacta con contorno
+ rect(g,-7,-31,14,12,outline);rect(g,-5,-33,10,2,outline);rect(g,-6,-31,12,11,skin);
+ rect(g,-6,-31,12,4,hair);rect(g,-4,-33,8,3,hair);
+ if(dir===1){rect(g,-6,-28,12,7,hair);rect(g,-5,-21,10,2,hair)}
+ else if(dir===2){rect(g,-6,-28,5,6,hair);rect(g,2,-25,1,2,outline);rect(g,5,-23,1,1,"#c77873")}
+ else if(dir===3){rect(g,1,-28,5,6,hair);rect(g,-3,-25,1,2,outline);rect(g,-6,-23,1,1,"#c77873")}
+ else{rect(g,-6,-28,3,5,hair);rect(g,4,-28,2,3,hair);rect(g,-3,-25,1,2,outline);rect(g,2,-25,1,2,outline);rect(g,-4,-23,2,1,"#dc8d83");rect(g,3,-23,2,1,"#dc8d83");rect(g,-1,-21,2,1,"#97626a")}
+ if(a.hairStyle==="Corto"){rect(g,-6,-29,2,5,hair);rect(g,4,-30,2,6,hair)}
+ if(a.hairStyle==="Coletas"){rect(g,-7,-29,2,2,"#edd49f");rect(g,5,-29,2,2,"#edd49f")}
+ if(a.hairStyle==="Largo"){rect(g,-7,-28,2,15,hair);rect(g,5,-27,2,14,hair)}
+ g.restore();
+}
+function tree(g){
+ const x=377,y=199;
+ shadow(g,x,y+15,72,18);rect(g,x-14,y-70,28,76,"#86694d");rect(g,x-13,y-66,9,75,"#a4875e");rect(g,x+7,y-65,7,69,"#65553d");
+ for(let k=0;k<5;k++){rect(g,x-9-k*4,y-12+k*3,14+k*4,5,"#91714e");rect(g,x+3,y-7+k*2,10+k*4,4,"#765f43")}
+ // Tronco y ramas de copa
+ rect(g,x-46,y-75,43,10,"#89694c");rect(g,x+4,y-83,39,10,"#89694c");
+ const b=[[-65,-102,42,32],[-38,-133,45,36],[3,-144,48,43],[47,-127,45,35],[73,-100,35,28],[-8,-91,80,43]];
+ for(let v of b)pixelBlob(g,x+v[0],y+v[1],v[2],v[3],"#527d61");
+ for(let v of b)pixelBlob(g,x+v[0]-3,y+v[1]-9,v[2]-4,v[3]-4,"#769f69");
+ for(let v of [[-57,-129,33,20],[-16,-155,38,24],[20,-147,33,25],[51,-119,30,19],[-17,-104,41,20]])pixelBlob(g,x+v[0],y+v[1],v[2],v[3],"#8db878");
+ let r=rng(9898);for(let i=0;i<290;i++){let xx=x-100+r()*200,yy=y-178+r()*112;if(Math.hypot((xx-x)/1.2,yy-(y-125))<65){rect(g,xx,yy,2+r()*5,2,r()>.6?"#a6c88b":"#668e60");if(r()>.96){rect(g,xx,yy,3,3,"#f1c3c1");rect(g,xx+1,yy+1,1,1,"#e8aa6a")}}}
+}
+function drawPicnic(g){
+ const x=picnic.x,y=picnic.y;shadow(g,x,y+7,48,16);
+ rect(g,x-37,y-21,74,43,"#b36e77");rect(g,x-35,y-19,70,39,"#f3d9c0");
+ for(let j=0;j<7;j++)for(let i=0;i<12;i++)rect(g,x-35+i*6,y-19+j*6,6,6,(i+j)%2?"#d99ba4":"#f4dec7");
+ // cesta, comida y flor
+ rect(g,x+20,y-20,13,13,"#966e4b");rect(g,x+22,y-18,9,7,"#c89a67");rect(g,x+22,y-24,8,2,"#8d6849");rect(g,x+21,y-23,2,5,"#8d6849");rect(g,x+31,y-23,2,5,"#8d6849");rect(g,x+22,y-15,9,1,"#9e754e");
+ oval(g,x-19,y+5,7,4,"#fff2dd");rect(g,x-24,y,10,5,"#e1b989");rect(g,x-21,y-2,4,3,"#f8d2b0");rect(g,x-20,y-3,2,1,"#bc647f");
+ rect(g,x+3,y+6,5,5,"#faf0d6");rect(g,x+7,y+7,2,2,"#c6a38f");rect(g,x+4,y+4,3,2,"#ab7a56");
+ if(!letterOpened){rect(g,x-5,y-13,13,9,"#9b765d");rect(g,x-4,y-12,11,7,"#fff0d1");rect(g,x-1,y-9,5,1,"#d58da4");rect(g,x+1,y-10,1,3,"#d58da4")}
+ sprite(g,x-15,y-4,host,0,0,true,1);
+ if(finished)sprite(g,x+13,y-4,pref,0,0,true,1);
+}
+function drawSign(g,s){
+ let x=s.x,y=s.y;shadow(g,x,y+2,9,3);rect(g,x-2,y-18,4,20,"#89694f");rect(g,x-1,y-17,2,17,"#b5895e");
+ rect(g,x-15,y-27,30,15,"#76583f");rect(g,x-13,y-25,26,11,"#c69b68");rect(g,x-12,y-24,24,2,"#e4bd82");rect(g,x-10,y-19,16,1,"#92704c");rect(g,x-10,y-17,12,1,"#92704c");
+ if(read.has(s.i)){rect(g,x+8,y-23,4,4,"#78975f");rect(g,x+9,y-21,2,2,"#e1f1bd")}
+ else{let b=Math.floor(Math.sin(time*2+s.i)*2);rect(g,x-1,y-34+b,3,3,"#fff0b2");rect(g,x-3,y-33+b,7,1,"#fff0b2")}
+}
+function drawWorld(t){
+ ctx.clearRect(0,0,VW,VH);ctx.save();ctx.translate(-Math.round(cam.x),-Math.round(cam.y));
+ ctx.drawImage(ground,0,0);
+ for(let f of flowers)if(f.y>=cam.y-16&&f.y<=cam.y+VH+16&&f.x>=cam.x-16&&f.x<=cam.x+VW+16)flower(ctx,f.x,f.y,f.c,f.p);
+ if(cam.y<340){tree(ctx);drawPicnic(ctx)}
+ for(let s of signs)if(s.y>cam.y-30&&s.y<cam.y+VH+40)drawSign(ctx,s);
+ if(phase!=="start"&&phase!=="customize"&&!finished)sprite(ctx,player.x,player.y,pref,player.dir,Math.sin(walk)*2,false);
+ for(let b of butterflies){
+  let x=b.x+Math.sin(time*.8+b.p)*11,y=b.y+Math.cos(time*.9+b.p)*7;
+  if(y<cam.y||y>cam.y+VH||x<cam.x||x>cam.x+VW)continue;
+  let wing=Math.sin(time*9+b.p)>0?3:1;rect(ctx,x-wing,y,wing,2,b.c);rect(ctx,x+1,y,wing,2,b.c);rect(ctx,x,y,1,3,"#806d74")
+ }
+ if(finished){for(let i=0;i<50;i++){let x=330+((i*43)%127)+Math.sin(i+time*.7)*11,y=100+((i*31)%195)+Math.cos(i+time*.8)*8;let a=.35+.6*(.5+.5*Math.sin(time*2+i));ctx.globalAlpha=a;rect(ctx,x,y,2,2,"#fff3b0");ctx.globalAlpha=1}}
+ ctx.restore();
+ if(finished){rect(ctx,0,0,VW,VH,"#49416532")}
+}
+const swatches={skin:["#f4d4af","#e1b58c","#c99670","#b78158","#8e603f","#664632"],hair:["#30252e","#604034","#9b6245","#c3a16c","#b77a9a","#8280a8"],clothes:["#b5779d","#769aac","#718f68","#d1a56e","#59445f","#ded0b6"]};
+function refreshPreview(){pv.clearRect(0,0,40,56);sprite(pv,20,49,pref,0,0,false,1.4)}
+for(let k in swatches){swatches[k].forEach((c,i)=>{let b=document.createElement("button");b.type="button";b.className="swatch";b.style.setProperty("--color",c);b.setAttribute("aria-label",k+" "+(i+1));b.onclick=()=>{pref[k]=c;renderOptions()};b.dataset.value=c;$(k).appendChild(b)})}
+for(let s of ["Corto","Largo","Coletas"]){let b=document.createElement("button");b.type="button";b.className="choice";b.textContent=s;b.dataset.value=s;b.onclick=()=>{pref.hairStyle=s;renderOptions()};$("hairStyle").appendChild(b)}
+function renderOptions(){for(let k of ["skin","hair","clothes","hairStyle"])for(let b of $(k).children){b.classList.toggle("selected",b.dataset.value===pref[k]);b.setAttribute("aria-pressed",b.dataset.value===pref[k])}refreshPreview()}
+renderOptions();
+function setScreen(id){for(let s of document.querySelectorAll(".screen"))s.classList.toggle("on",s.id===id)}
+function gameUI(on){$("hud").classList.toggle("on",on);$("touch").classList.toggle("on",on);$("hint").classList.toggle("on",on)}
+function updProgress(){ $("progress").textContent="✿ "+read.size+" / "+signs.length+" carteles\n"+(finished?"Bajo el árbol ♡":"Sigue el sendero ↑");$("progress").style.whiteSpace="pre-line" }
+function intro(){phase="start";setScreen("start");gameUI(false);cam={x:140,y:4};keys={};target=null;dialog=null;$("dialog").classList.remove("on")}
+function begin(){
+ pref.name=$("name").value.trim()||"Daya";document.activeElement.blur();phase="play";setScreen(null);gameUI(true);keys={};target=null;read.clear();letterOpened=false;finished=false;dialog=null;player={x:pathX(1350),y:1350,dir:1};cam={x:clamp(player.x-VW/2,0,W-VW),y:H-VH};updProgress();$("hint").textContent="Flechas / WASD · acércate a los carteles";
+}
+$("startBtn").onclick=()=>{phase="customize";setScreen("customize");refreshPreview()};
+$("backBtn").onclick=intro;$("playBtn").onclick=begin;
+$("helpBtn").onclick=()=>{pausedFrom="start";setScreen("pause")};
+$("menuBtn").onclick=()=>{if(dialog)return;pausedFrom=phase;phase="pause";keys={};target=null;setScreen("pause");gameUI(false)};
+$("resumeBtn").onclick=()=>{phase=pausedFrom;if(phase==="start")intro();else{setScreen(null);gameUI(true)}};
+$("resetBtn").onclick=()=>{finished=false;letterOpened=false;read.clear();intro()};
+function showDialog(title,lines,onEnd){dialog={title,lines,index:0,onEnd};target=null;keys={};$("dialog").classList.add("on");$("touch").classList.remove("on");$("hint").classList.remove("on");paintDialog()}
+function paintDialog(){$("dialogTitle").textContent=dialog.title;$("dialogText").textContent=dialog.lines[dialog.index].replaceAll("{nombre}",pref.name);$("next").textContent=dialog.index===dialog.lines.length-1?"Continuar ▸":"Siguiente ▸"}
+function nextDialog(){if(!dialog)return;dialog.index++;if(dialog.index>=dialog.lines.length){let cb=dialog.onEnd;dialog=null;$("dialog").classList.remove("on");if(cb)cb();if(phase==="play")gameUI(true)}else paintDialog()}
+$("next").onclick=nextDialog;
+function nearest(){let near=signs.filter(s=>Math.hypot(s.x-player.x,s.y-player.y)<49).sort((a,b)=>Math.hypot(a.x-player.x,a.y-player.y)-Math.hypot(b.x-player.x,b.y-player.y))[0];return near||null}
+function nearPicnic(){return Math.hypot(picnic.x-player.x,picnic.y-player.y)<65}
+function interact(){
+ if(dialog){nextDialog();return}if(phase!=="play")return;
+ if(finished){openLetter();return}
+ let s=nearest();if(s){read.add(s.i);updProgress();showDialog("Cartel "+(s.i+1),[CONTENT.signs[s.i]],null);return}
+ if(nearPicnic()){showDialog("Divian",CONTENT.encounter,()=>openLetter());return}
+}
+$("action").onclick=interact;
+function openLetter(){letterOpened=true;phase="letter";gameUI(false);$("letterName").textContent=pref.name;$("letterBody").replaceChildren();for(let text of CONTENT.letter){const p=document.createElement("p");p.textContent=text;$("letterBody").append(p)}$("signature").textContent=CONTENT.signature;setScreen("letter")}
+$("closeLetter").onclick=()=>{finished=true;phase="play";setScreen(null);gameUI(true);updProgress();target=null;keys={};$("hint").textContent="Puedes quedarte aquí o volver a leer la carta."};
+document.addEventListener("keydown",e=>{if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"," ","Enter"].includes(e.key)&&phase==="play")e.preventDefault();if((e.key==="Enter"||e.key===" "||e.key.toLowerCase()==="e")&&phase==="play"&&!e.repeat){if(e.target.tagName!=="BUTTON")interact();return}if(e.key==="Escape"&&phase==="play"&&!dialog){$("menuBtn").click();return}if(phase!=="play"||dialog||finished)return;keys[e.key]=true;target=null});
+document.addEventListener("keyup",e=>{keys[e.key]=false});window.addEventListener("blur",()=>{keys={};target=null});
+for(let b of document.querySelectorAll("[data-key]")){let k=b.dataset.key;b.addEventListener("pointerdown",e=>{e.preventDefault();b.setPointerCapture(e.pointerId);keys[k]=true;target=null});for(let ev of ["pointerup","pointercancel","lostpointercapture"])b.addEventListener(ev,()=>keys[k]=false)}
+C.addEventListener("pointerdown",e=>{if(phase!=="play"||dialog||finished)return;let r=C.getBoundingClientRect(),s=Math.min(r.width/VW,r.height/VH),offX=(r.width-VW*s)/2,offY=(r.height-VH*s)/2;let xx=(e.clientX-r.left-offX)/s,yy=(e.clientY-r.top-offY)/s;if(xx<0||xx>VW||yy<0||yy>VH)return;target={x:clamp(cam.x+xx,14,W-14),y:clamp(cam.y+yy,205,H-12)}});
+function tick(now){
+ let dt=Math.min((now-last)/1000||0,.04);last=now;time+=dt;
+ if(phase==="play"&&!dialog&&!finished){
+  let dx=(keys.ArrowRight||keys.d||keys.D?1:0)-(keys.ArrowLeft||keys.a||keys.A?1:0),dy=(keys.ArrowDown||keys.s||keys.S?1:0)-(keys.ArrowUp||keys.w||keys.W?1:0);
+  if(target&&!dx&&!dy){dx=target.x-player.x;dy=target.y-player.y;if(Math.hypot(dx,dy)<4){target=null;dx=dy=0}}
+  let mag=Math.hypot(dx,dy);if(mag){dx/=mag;dy/=mag;player.x=clamp(player.x+dx*103*dt,12,W-12);player.y=clamp(player.y+dy*103*dt,215,H-14);walk+=dt*12;player.dir=Math.abs(dx)>Math.abs(dy)?(dx>0?2:3):(dy>0?0:1)}else walk=0;
+  let cx=clamp(player.x-VW/2,0,W-VW),cy=clamp(player.y-VH*.63,0,H-VH);cam.x+=(cx-cam.x)*Math.min(1,dt*6);cam.y+=(cy-cam.y)*Math.min(1,dt*6);
+  let s=nearest();if(s&&!read.has(s.i)){interact()}else if(nearPicnic()){interact()}else if(s){$("hint").textContent="Volver a leer · E / LEER"}else{$("hint").textContent="Flechas / WASD · sigue el camino"}
+ }else if(finished){cam.x+=(clamp(picnic.x-VW/2,0,W-VW)-cam.x)*dt*2;cam.y+=(0-cam.y)*dt*2}
+ if(phase==="start"||phase==="customize"){cam.x=clamp(380-VW/2,0,W-VW);cam.y=0}
+ drawWorld(time);requestAnimationFrame(tick);
+}
+intro();requestAnimationFrame(tick);
+</script>
+</body></html>
