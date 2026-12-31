@@ -1,9 +1,9 @@
-# En algún lugar, te espero
+# Un mensaje para ti
 
-Minijuego web original de fin de año. Versión 0.2.
+Minijuego web original de fin de año. Versión 0.3.
 
 ## Probar
-El juego está en `index.html`. No necesita instalar dependencias ni ejecutar un servidor: descarga el repositorio completo y abre el archivo en el navegador. La ilustración de portada está en assets/daya-divian.webp.
+El juego está en `index.html`. No necesita instalar dependencias ni ejecutar un servidor: descarga el repositorio completo y abre el archivo en el navegador. La ilustración de portada está en assets/daya-divian-v03.webp.
 
 - PC: flechas o WASD para moverse; E, espacio o Enter para interactuar.
 - Celular: cruceta táctil y botón LEER; también se puede tocar el campo para caminar.
