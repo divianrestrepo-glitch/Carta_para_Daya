@@ -1,5 +1,5 @@
-/* Catálogo editable del vestidor de Daya — versión 0.8.
- * 50 peinados originales suministrados por Divian; las demás categorías esperan sus prendas.
+/* Catálogo editable del vestidor de Daya — versión 0.9.
+ * 50 peinados y 20 accesorios de cabello suministrados por Divian.
  * Cada item: {id:"id-unico",label:"Nombre",src:"assets/wardrobe/item.webp",
  * thumbnail:"assets/wardrobe/miniatura.webp", backSrc:"assets/wardrobe/pelo-trasero.webp"}
  * thumbnail y backSrc son opcionales; backSrc se usa con peinados que tienen parte trasera.
@@ -359,7 +359,168 @@ window.DAYA_WARDROBE={
     "thumbnail": "assets/wardrobe/hair/50_coletas_rizadas/50_coletas_rizadas_icono.png"
   }
 ],
- hairAccessory:[],
+ hairAccessory:[
+  {
+    "id": "01_estrella_lunares_rosa",
+    "label": "Broche Estrella Rosa con Lunares",
+    "src": "assets/wardrobe/hairAccessory/01_estrella_lunares_rosa/01_estrella_lunares_rosa_delante.png",
+    "backSrc": "assets/wardrobe/hairAccessory/01_estrella_lunares_rosa/01_estrella_lunares_rosa_detras.png",
+    "thumbnail": "assets/wardrobe/hairAccessory/01_estrella_lunares_rosa/01_estrella_lunares_rosa_icono.png",
+    "oppositeSrc": "assets/wardrobe/hairAccessory/01_estrella_lunares_rosa/01_estrella_lunares_rosa_lado_opuesto.png"
+  },
+  {
+    "id": "02_estrella_lunares_negra",
+    "label": "Broche Estrella Negra con Lunares",
+    "src": "assets/wardrobe/hairAccessory/02_estrella_lunares_negra/02_estrella_lunares_negra_delante.png",
+    "backSrc": "assets/wardrobe/hairAccessory/02_estrella_lunares_negra/02_estrella_lunares_negra_detras.png",
+    "thumbnail": "assets/wardrobe/hairAccessory/02_estrella_lunares_negra/02_estrella_lunares_negra_icono.png",
+    "oppositeSrc": "assets/wardrobe/hairAccessory/02_estrella_lunares_negra/02_estrella_lunares_negra_lado_opuesto.png"
+  },
+  {
+    "id": "03_estrella_estrellitas_menta",
+    "label": "Broche Estrella Menta Pastel",
+    "src": "assets/wardrobe/hairAccessory/03_estrella_estrellitas_menta/03_estrella_estrellitas_menta_delante.png",
+    "backSrc": "assets/wardrobe/hairAccessory/03_estrella_estrellitas_menta/03_estrella_estrellitas_menta_detras.png",
+    "thumbnail": "assets/wardrobe/hairAccessory/03_estrella_estrellitas_menta/03_estrella_estrellitas_menta_icono.png",
+    "oppositeSrc": "assets/wardrobe/hairAccessory/03_estrella_estrellitas_menta/03_estrella_estrellitas_menta_lado_opuesto.png"
+  },
+  {
+    "id": "04_estrella_estrellitas_chocolate",
+    "label": "Broche Estrella Chocolate",
+    "src": "assets/wardrobe/hairAccessory/04_estrella_estrellitas_chocolate/04_estrella_estrellitas_chocolate_delante.png",
+    "backSrc": "assets/wardrobe/hairAccessory/04_estrella_estrellitas_chocolate/04_estrella_estrellitas_chocolate_detras.png",
+    "thumbnail": "assets/wardrobe/hairAccessory/04_estrella_estrellitas_chocolate/04_estrella_estrellitas_chocolate_icono.png",
+    "oppositeSrc": "assets/wardrobe/hairAccessory/04_estrella_estrellitas_chocolate/04_estrella_estrellitas_chocolate_lado_opuesto.png"
+  },
+  {
+    "id": "05_hebillas_leopardo_clasico",
+    "label": "Par de Hebillas Leopardo Clásico",
+    "src": "assets/wardrobe/hairAccessory/05_hebillas_leopardo_clasico/05_hebillas_leopardo_clasico_delante.png",
+    "backSrc": "assets/wardrobe/hairAccessory/05_hebillas_leopardo_clasico/05_hebillas_leopardo_clasico_detras.png",
+    "thumbnail": "assets/wardrobe/hairAccessory/05_hebillas_leopardo_clasico/05_hebillas_leopardo_clasico_icono.png",
+    "oppositeSrc": "assets/wardrobe/hairAccessory/05_hebillas_leopardo_clasico/05_hebillas_leopardo_clasico_lado_opuesto.png"
+  },
+  {
+    "id": "06_hebillas_leopardo_fucsia",
+    "label": "Par de Hebillas Leopardo Fucsia",
+    "src": "assets/wardrobe/hairAccessory/06_hebillas_leopardo_fucsia/06_hebillas_leopardo_fucsia_delante.png",
+    "backSrc": "assets/wardrobe/hairAccessory/06_hebillas_leopardo_fucsia/06_hebillas_leopardo_fucsia_detras.png",
+    "thumbnail": "assets/wardrobe/hairAccessory/06_hebillas_leopardo_fucsia/06_hebillas_leopardo_fucsia_icono.png",
+    "oppositeSrc": "assets/wardrobe/hairAccessory/06_hebillas_leopardo_fucsia/06_hebillas_leopardo_fucsia_lado_opuesto.png"
+  },
+  {
+    "id": "07_estrella_hueca_leopardo_beige",
+    "label": "Estrella Calada Leopardo Beige",
+    "src": "assets/wardrobe/hairAccessory/07_estrella_hueca_leopardo_beige/07_estrella_hueca_leopardo_beige_delante.png",
+    "backSrc": "assets/wardrobe/hairAccessory/07_estrella_hueca_leopardo_beige/07_estrella_hueca_leopardo_beige_detras.png",
+    "thumbnail": "assets/wardrobe/hairAccessory/07_estrella_hueca_leopardo_beige/07_estrella_hueca_leopardo_beige_icono.png",
+    "oppositeSrc": "assets/wardrobe/hairAccessory/07_estrella_hueca_leopardo_beige/07_estrella_hueca_leopardo_beige_lado_opuesto.png"
+  },
+  {
+    "id": "08_estrella_hueca_leopardo_rosa",
+    "label": "Estrella Calada Leopardo Rosa",
+    "src": "assets/wardrobe/hairAccessory/08_estrella_hueca_leopardo_rosa/08_estrella_hueca_leopardo_rosa_delante.png",
+    "backSrc": "assets/wardrobe/hairAccessory/08_estrella_hueca_leopardo_rosa/08_estrella_hueca_leopardo_rosa_detras.png",
+    "thumbnail": "assets/wardrobe/hairAccessory/08_estrella_hueca_leopardo_rosa/08_estrella_hueca_leopardo_rosa_icono.png",
+    "oppositeSrc": "assets/wardrobe/hairAccessory/08_estrella_hueca_leopardo_rosa/08_estrella_hueca_leopardo_rosa_lado_opuesto.png"
+  },
+  {
+    "id": "09_nota_musical_vichy_lila",
+    "label": "Clip Corchea Vichy Lila con Moñito",
+    "src": "assets/wardrobe/hairAccessory/09_nota_musical_vichy_lila/09_nota_musical_vichy_lila_delante.png",
+    "backSrc": "assets/wardrobe/hairAccessory/09_nota_musical_vichy_lila/09_nota_musical_vichy_lila_detras.png",
+    "thumbnail": "assets/wardrobe/hairAccessory/09_nota_musical_vichy_lila/09_nota_musical_vichy_lila_icono.png",
+    "oppositeSrc": "assets/wardrobe/hairAccessory/09_nota_musical_vichy_lila/09_nota_musical_vichy_lila_lado_opuesto.png"
+  },
+  {
+    "id": "10_clave_sol_audifonos_rosa",
+    "label": "Clip Clave de Sol con Audífonos",
+    "src": "assets/wardrobe/hairAccessory/10_clave_sol_audifonos_rosa/10_clave_sol_audifonos_rosa_delante.png",
+    "backSrc": "assets/wardrobe/hairAccessory/10_clave_sol_audifonos_rosa/10_clave_sol_audifonos_rosa_detras.png",
+    "thumbnail": "assets/wardrobe/hairAccessory/10_clave_sol_audifonos_rosa/10_clave_sol_audifonos_rosa_icono.png",
+    "oppositeSrc": "assets/wardrobe/hairAccessory/10_clave_sol_audifonos_rosa/10_clave_sol_audifonos_rosa_lado_opuesto.png"
+  },
+  {
+    "id": "11_corchea_doble_celeste",
+    "label": "Clip Doble Corchea Celeste",
+    "src": "assets/wardrobe/hairAccessory/11_corchea_doble_celeste/11_corchea_doble_celeste_delante.png",
+    "backSrc": "assets/wardrobe/hairAccessory/11_corchea_doble_celeste/11_corchea_doble_celeste_detras.png",
+    "thumbnail": "assets/wardrobe/hairAccessory/11_corchea_doble_celeste/11_corchea_doble_celeste_icono.png",
+    "oppositeSrc": "assets/wardrobe/hairAccessory/11_corchea_doble_celeste/11_corchea_doble_celeste_lado_opuesto.png"
+  },
+  {
+    "id": "12_corchea_doble_lunares_blanca",
+    "label": "Clip Doble Corchea Blanca Lunares",
+    "src": "assets/wardrobe/hairAccessory/12_corchea_doble_lunares_blanca/12_corchea_doble_lunares_blanca_delante.png",
+    "backSrc": "assets/wardrobe/hairAccessory/12_corchea_doble_lunares_blanca/12_corchea_doble_lunares_blanca_detras.png",
+    "thumbnail": "assets/wardrobe/hairAccessory/12_corchea_doble_lunares_blanca/12_corchea_doble_lunares_blanca_icono.png",
+    "oppositeSrc": "assets/wardrobe/hairAccessory/12_corchea_doble_lunares_blanca/12_corchea_doble_lunares_blanca_lado_opuesto.png"
+  },
+  {
+    "id": "13_mono_encaje_menta_clave_sol",
+    "label": "Moño Encaje Menta con Clave de Sol",
+    "src": "assets/wardrobe/hairAccessory/13_mono_encaje_menta_clave_sol/13_mono_encaje_menta_clave_sol_delante.png",
+    "backSrc": "assets/wardrobe/hairAccessory/13_mono_encaje_menta_clave_sol/13_mono_encaje_menta_clave_sol_detras.png",
+    "thumbnail": "assets/wardrobe/hairAccessory/13_mono_encaje_menta_clave_sol/13_mono_encaje_menta_clave_sol_icono.png",
+    "oppositeSrc": "assets/wardrobe/hairAccessory/13_mono_encaje_menta_clave_sol/13_mono_encaje_menta_clave_sol_lado_opuesto.png"
+  },
+  {
+    "id": "14_mono_encaje_rosa_clave_sol",
+    "label": "Moño Encaje Rosa con Clave de Sol",
+    "src": "assets/wardrobe/hairAccessory/14_mono_encaje_rosa_clave_sol/14_mono_encaje_rosa_clave_sol_delante.png",
+    "backSrc": "assets/wardrobe/hairAccessory/14_mono_encaje_rosa_clave_sol/14_mono_encaje_rosa_clave_sol_detras.png",
+    "thumbnail": "assets/wardrobe/hairAccessory/14_mono_encaje_rosa_clave_sol/14_mono_encaje_rosa_clave_sol_icono.png",
+    "oppositeSrc": "assets/wardrobe/hairAccessory/14_mono_encaje_rosa_clave_sol/14_mono_encaje_rosa_clave_sol_lado_opuesto.png"
+  },
+  {
+    "id": "15_boina_rayas_estrellas",
+    "label": "Boina Gris a Rayas con Estrellas",
+    "src": "assets/wardrobe/hairAccessory/15_boina_rayas_estrellas/15_boina_rayas_estrellas_delante.png",
+    "backSrc": "assets/wardrobe/hairAccessory/15_boina_rayas_estrellas/15_boina_rayas_estrellas_detras.png",
+    "thumbnail": "assets/wardrobe/hairAccessory/15_boina_rayas_estrellas/15_boina_rayas_estrellas_icono.png",
+    "maskSrc": "assets/wardrobe/hairAccessory/15_boina_rayas_estrellas/15_boina_rayas_estrellas_mascara_cabello.png"
+  },
+  {
+    "id": "16_gorra_gatito_celeste",
+    "label": "Gorra Orejas de Gato Celeste Pastel",
+    "src": "assets/wardrobe/hairAccessory/16_gorra_gatito_celeste/16_gorra_gatito_celeste_delante.png",
+    "backSrc": "assets/wardrobe/hairAccessory/16_gorra_gatito_celeste/16_gorra_gatito_celeste_detras.png",
+    "thumbnail": "assets/wardrobe/hairAccessory/16_gorra_gatito_celeste/16_gorra_gatito_celeste_icono.png",
+    "maskSrc": "assets/wardrobe/hairAccessory/16_gorra_gatito_celeste/16_gorra_gatito_celeste_mascara_cabello.png"
+  },
+  {
+    "id": "17_gorra_gatito_negra",
+    "label": "Gorra Orejas de Gato Negra Punk",
+    "src": "assets/wardrobe/hairAccessory/17_gorra_gatito_negra/17_gorra_gatito_negra_delante.png",
+    "backSrc": "assets/wardrobe/hairAccessory/17_gorra_gatito_negra/17_gorra_gatito_negra_detras.png",
+    "thumbnail": "assets/wardrobe/hairAccessory/17_gorra_gatito_negra/17_gorra_gatito_negra_icono.png",
+    "maskSrc": "assets/wardrobe/hairAccessory/17_gorra_gatito_negra/17_gorra_gatito_negra_mascara_cabello.png"
+  },
+  {
+    "id": "18_gorra_conejito_gris",
+    "label": "Gorra Gris con Orejas de Conejito",
+    "src": "assets/wardrobe/hairAccessory/18_gorra_conejito_gris/18_gorra_conejito_gris_delante.png",
+    "backSrc": "assets/wardrobe/hairAccessory/18_gorra_conejito_gris/18_gorra_conejito_gris_detras.png",
+    "thumbnail": "assets/wardrobe/hairAccessory/18_gorra_conejito_gris/18_gorra_conejito_gris_icono.png",
+    "maskSrc": "assets/wardrobe/hairAccessory/18_gorra_conejito_gris/18_gorra_conejito_gris_mascara_cabello.png"
+  },
+  {
+    "id": "19_boina_vintage_cafe",
+    "label": "Boina Vintage Café con Hebilla Dorada",
+    "src": "assets/wardrobe/hairAccessory/19_boina_vintage_cafe/19_boina_vintage_cafe_delante.png",
+    "backSrc": "assets/wardrobe/hairAccessory/19_boina_vintage_cafe/19_boina_vintage_cafe_detras.png",
+    "thumbnail": "assets/wardrobe/hairAccessory/19_boina_vintage_cafe/19_boina_vintage_cafe_icono.png",
+    "maskSrc": "assets/wardrobe/hairAccessory/19_boina_vintage_cafe/19_boina_vintage_cafe_mascara_cabello.png"
+  },
+  {
+    "id": "20_gorra_capitan_cuero_negro",
+    "label": "Gorra Capitán de Cuero Negro",
+    "src": "assets/wardrobe/hairAccessory/20_gorra_capitan_cuero_negro/20_gorra_capitan_cuero_negro_delante.png",
+    "backSrc": "assets/wardrobe/hairAccessory/20_gorra_capitan_cuero_negro/20_gorra_capitan_cuero_negro_detras.png",
+    "thumbnail": "assets/wardrobe/hairAccessory/20_gorra_capitan_cuero_negro/20_gorra_capitan_cuero_negro_icono.png",
+    "maskSrc": "assets/wardrobe/hairAccessory/20_gorra_capitan_cuero_negro/20_gorra_capitan_cuero_negro_mascara_cabello.png"
+  }
+],
  necklace:[],
  top:[],
  bottom:[],

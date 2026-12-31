@@ -144,6 +144,11 @@ p{line-height:1.5}
 .avatar-stage{position:relative;height:min(53dvh,535px);min-height:325px;max-width:100%;aspect-ratio:2/3;user-select:none;isolation:isolate}
 .avatar-stage img{position:absolute;inset:0;height:100%;width:100%;object-fit:contain;image-rendering:pixelated;pointer-events:none}
 .avatar-stage img[hidden]{display:none}
+.avatar-stage img[data-layer="hair"],.avatar-stage img[data-layer="hairBack"]{mask-mode:luminance;mask-repeat:no-repeat;mask-size:contain;mask-position:center}
+.accessory-side{display:flex;align-items:center;gap:5px;flex-wrap:wrap;padding-bottom:12px;font:11px ui-monospace,monospace;color:#795593}
+.accessory-side[hidden]{display:none}
+.accessory-side button{background:#f9e1f4;border:2px solid #b49bcf;color:#5b3c78;padding:5px 7px;font:700 11px ui-monospace,monospace;box-shadow:2px 2px 0 #d8bfeb}
+.accessory-side button[aria-pressed="true"]{background:#d8c7f8;border-color:#624194}
 .wardrobe-preview .preview-tag{position:absolute;bottom:8px;right:10px;font:normal 10px "Daya Pixel",monospace;color:#9e7eb9}
 .wardrobe-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 15px;border-top:3px solid var(--d-ink);background:#e8d3fc}
 .wardrobe-foot-left,.wardrobe-foot-right{display:flex;align-items:center;gap:9px}
@@ -176,7 +181,7 @@ p{line-height:1.5}
     <figure class="pair-panel"><div class="pair-art"><img src="assets/daya-divian-v05.webp" alt="Daya y Divian juntas, ilustradas en estilo chibi pixel art"></div><figcaption class="pair-names"><span>Daya</span><span class="heart">♥</span><span>Divian</span></figcaption></figure>
     <div class="start-copy"><p class="overline">Antes de que termine el año</p><h1>Un mensaje<br>para ti.</h1><button id="startBtn" class="startBtn">Comenzar <span aria-hidden="true">→</span></button></div>
    </div>
-   <footer class="start-footer"><span>Versión 0.8</span><span class="hearts" aria-hidden="true">♥ ♡ ♥</span></footer>
+   <footer class="start-footer"><span>Versión 0.9</span><span class="hearts" aria-hidden="true">♥ ♡ ♥</span></footer>
   </main>
  </section>
  <section id="customize" class="screen" aria-label="Personalizar personaje">
@@ -186,6 +191,12 @@ p{line-height:1.5}
    <nav class="wardrobe-sidebar" aria-label="Categorías de ropa"><span class="wardrobe-label">Categorías</span><div id="wardrobeTabs" class="wardrobe-tabs"></div></nav>
    <section class="wardrobe-closet" aria-labelledby="wardrobeCategoryTitle">
     <header class="wardrobe-closet-header"><h3 id="wardrobeCategoryTitle">Peinados</h3><span class="wardrobe-count" id="wardrobeCount"></span></header>
+    <div id="accessorySide" class="accessory-side" role="group" aria-label="Posición del accesorio" hidden>
+     <span>Colocación:</span>
+     <button type="button" data-side="original">Original</button>
+     <button type="button" data-side="opposite">Otro lado</button>
+     <button type="button" data-side="both">Ambos</button>
+    </div>
     <div id="wardrobeItems" class="wardrobe-items" role="group" aria-label="Opciones"></div>
     <p class="wardrobe-empty" id="wardrobeEmpty" role="status"></p>
    </section>
@@ -195,6 +206,7 @@ p{line-height:1.5}
      <div class="avatar-stage" id="avatarStage" role="img" aria-label="Personaje personalizado">
       <img id="avatarBase" src="assets/avatar-base.webp" alt="" draggable="false" style="z-index:10">
       <img data-layer="hairBack" alt="" draggable="false" hidden style="z-index:0">
+      <img data-layer="hairAccessoryBack" alt="" draggable="false" hidden style="z-index:2">
       <img data-layer="socks" alt="" draggable="false" hidden style="z-index:20">
       <img data-layer="shoes" alt="" draggable="false" hidden style="z-index:25">
       <img data-layer="bottom" alt="" draggable="false" hidden style="z-index:30">
@@ -203,11 +215,12 @@ p{line-height:1.5}
       <img data-layer="necklace" alt="" draggable="false" hidden style="z-index:50">
       <img data-layer="hair" alt="" draggable="false" hidden style="z-index:60">
       <img data-layer="hairAccessory" alt="" draggable="false" hidden style="z-index:70">
+      <img data-layer="hairAccessoryOpposite" alt="" draggable="false" hidden style="z-index:71">
      </div><span class="preview-tag">Vista previa</span>
     </div>
    </section>
   </div>
-  <footer class="wardrobe-footer"><div class="wardrobe-foot-left"><span class="wardrobe-version">Versión 0.8</span><button class="wardrobe-btn" id="backBtn" type="button">Volver</button></div><div class="wardrobe-foot-right"><button id="wardrobeReset" class="wardrobe-btn" type="button">Quitar todo</button><button class="wardrobe-btn go" id="playBtn" type="button">Iniciar aventura →</button></div></footer>
+  <footer class="wardrobe-footer"><div class="wardrobe-foot-left"><span class="wardrobe-version">Versión 0.9</span><button class="wardrobe-btn" id="backBtn" type="button">Volver</button></div><div class="wardrobe-foot-right"><button id="wardrobeReset" class="wardrobe-btn" type="button">Quitar todo</button><button class="wardrobe-btn go" id="playBtn" type="button">Iniciar aventura →</button></div></footer>
  </main>
  </section>
  <div id="hud"><div id="progress" class="hudBox"></div><button id="menuBtn" aria-label="Pausar juego">Ⅱ</button></div>
@@ -224,7 +237,7 @@ p{line-height:1.5}
  </article></section>
  <section id="pause" class="screen"><div class="card"><h2>Un momentito</h2><p class="help">Camina con las flechas, WASD o los controles táctiles. Acércate a los carteles para leerlos. Sigue el sendero.</p><button id="resumeBtn" class="primary">Continuar</button><br><button class="secondary" id="resetBtn">Volver al inicio</button></div></section>
 </div>
-<script src="assets/wardrobe.js"></script>
+<script src="assets/wardrobe.js?v=0.9"></script>
 <script>
 "use strict";
 // ===== TEXTOS PROVISIONALES: sustituir aquí antes de compartir el juego =====
@@ -460,12 +473,14 @@ const wardrobeCategories=[
 const catalog=window.DAYA_WARDROBE||{};
 const wardrobeSelection=Object.fromEntries(wardrobeCategories.map(c=>[c.key,null]));
 let activeWardrobeCategory="hair";
+let accessorySide="original";
 function itemsFor(key){return Array.isArray(catalog[key])?catalog[key]:[]}
 function selectedItem(key){return itemsFor(key).find(item=>item.id===wardrobeSelection[key])||null}
 function paintWardrobeIcon(canvas,pattern){const g=canvas.getContext("2d");g.clearRect(0,0,canvas.width,canvas.height);for(let y=0;y<pattern.length;y++)for(let x=0;x<pattern[y].length;x++)if(pattern[y][x]==="#"){g.fillStyle="#7b55a2";g.fillRect(x+1,y+1,1,1)}}
 function setWardrobeItem(key,id){
  if(!wardrobeCategories.some(c=>c.key===key))return;
  if(id!==null&&!itemsFor(key).some(x=>x.id===id))return;
+ if(key==="hairAccessory"&&wardrobeSelection[key]!==id)accessorySide="original";
  wardrobeSelection[key]=id;
  // Exclusión mutua de vestido y prendas separadas.
  if(id!==null&&key==="dress"){wardrobeSelection.top=null;wardrobeSelection.bottom=null}
@@ -475,8 +490,14 @@ function setWardrobeItem(key,id){
 function refreshPreview(){
  const layerSources={hairBack:selectedItem("hair")?.backSrc||null};
  for(const c of wardrobeCategories)layerSources[c.key]=selectedItem(c.key)?.src||null;
+ const accessory=selectedItem("hairAccessory");
+ layerSources.hairAccessoryBack=accessory?.backSrc||null;
+ if(accessory?.oppositeSrc&&accessorySide==="opposite")layerSources.hairAccessory=accessory.oppositeSrc;
+ layerSources.hairAccessoryOpposite=accessory?.oppositeSrc&&accessorySide==="both"?accessory.oppositeSrc:null;
+ const mask=accessory?.maskSrc?'url("'+accessory.maskSrc+'")':"none";
  for(const img of $("avatarStage").querySelectorAll("[data-layer]")){
   const src=layerSources[img.dataset.layer];
+  if(["hair","hairBack"].includes(img.dataset.layer))img.style.maskImage=mask;
   if(src){if(img.getAttribute("src")!==src)img.src=src;img.hidden=false}
   else{img.hidden=true;img.removeAttribute("src")}
  }
@@ -494,6 +515,9 @@ function renderWardrobe(resetScroll=false){
  }
  const category=wardrobeCategories.find(c=>c.key===activeWardrobeCategory),items=itemsFor(category.key);
  $("wardrobeCategoryTitle").textContent=category.label;
+ const sideControl=$("accessorySide");
+ sideControl.hidden=category.key!=="hairAccessory"||!selectedItem("hairAccessory")?.oppositeSrc;
+ for(const button of sideControl.querySelectorAll("[data-side]"))button.setAttribute("aria-pressed",String(button.dataset.side===accessorySide));
  $("wardrobeCount").textContent=items.length+" "+(items.length===1?"opción":"opciones");
  const box=$("wardrobeItems"),previousScroll=resetScroll?0:box.scrollTop;box.replaceChildren();
  function addItem(item){
@@ -509,9 +533,10 @@ function renderWardrobe(resetScroll=false){
  $("wardrobeEmpty").textContent="Todavía no hay opciones añadidas a esta categoría.";
  refreshPreview();
 }
-$("wardrobeReset").onclick=()=>{for(const c of wardrobeCategories)wardrobeSelection[c.key]=null;renderWardrobe()};
+for(const button of $("accessorySide").querySelectorAll("[data-side]"))button.onclick=()=>{accessorySide=button.dataset.side;renderWardrobe()};
+$("wardrobeReset").onclick=()=>{for(const c of wardrobeCategories)wardrobeSelection[c.key]=null;accessorySide="original";renderWardrobe()};
 function applyWardrobeToGame(){
- pref.wardrobe={...wardrobeSelection};
+ pref.wardrobe={...wardrobeSelection,hairAccessorySide:accessorySide};
  // Los sprites del paseo siguen siendo los anteriores durante el desarrollo del catálogo.
  // Cada prenda puede incluir opcionalmente game:{hair,skin,clothes,hairStyle} para adaptar su apariencia.
  for(const c of wardrobeCategories){const props=selectedItem(c.key)?.game;if(props)for(const key of ["hair","skin","clothes","hairStyle"])if(typeof props[key]==="string")pref[key]=props[key]}
