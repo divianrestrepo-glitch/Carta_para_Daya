@@ -168,7 +168,7 @@ p{line-height:1.5}
     <figure class="pair-panel"><div class="pair-art"><img src="assets/daya-divian-v05.webp" alt="Daya y Divian juntas, ilustradas en estilo chibi pixel art"></div><figcaption class="pair-names"><span>Daya</span><span class="heart">♥</span><span>Divian</span></figcaption></figure>
     <div class="start-copy"><p class="overline">Antes de que termine el año</p><h1>Un mensaje<br>para ti.</h1><button id="startBtn" class="startBtn">Comenzar <span aria-hidden="true">→</span></button></div>
    </div>
-   <footer class="start-footer"><span>Versión 0.6</span><span class="hearts" aria-hidden="true">♥ ♡ ♥</span></footer>
+   <footer class="start-footer"><span>Versión 0.7</span><span class="hearts" aria-hidden="true">♥ ♡ ♥</span></footer>
   </main>
  </section>
  <section id="customize" class="screen" aria-label="Personalizar personaje">
@@ -199,7 +199,7 @@ p{line-height:1.5}
     </div>
    </section>
   </div>
-  <footer class="wardrobe-footer"><div class="wardrobe-foot-left"><span class="wardrobe-version">Versión 0.6</span><button class="wardrobe-btn" id="backBtn" type="button">Volver</button></div><div class="wardrobe-foot-right"><button id="wardrobeReset" class="wardrobe-btn" type="button">Quitar todo</button><button class="wardrobe-btn go" id="playBtn" type="button">Iniciar aventura →</button></div></footer>
+  <footer class="wardrobe-footer"><div class="wardrobe-foot-left"><span class="wardrobe-version">Versión 0.7</span><button class="wardrobe-btn" id="backBtn" type="button">Volver</button></div><div class="wardrobe-foot-right"><button id="wardrobeReset" class="wardrobe-btn" type="button">Quitar todo</button><button class="wardrobe-btn go" id="playBtn" type="button">Iniciar aventura →</button></div></footer>
  </main>
  </section>
  <div id="hud"><div id="progress" class="hudBox"></div><button id="menuBtn" aria-label="Pausar juego">Ⅱ</button></div>
@@ -255,38 +255,120 @@ function rect(g,x,y,w,h,c){g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),
 function oval(g,x,y,rx,ry,c){for(let j=-ry;j<=ry;j+=2){let ww=Math.floor(rx*Math.sqrt(Math.max(0,1-j*j/(ry*ry))));rect(g,x-ww,y+j,2*ww+1,2,c)}}
 function shadow(g,x,y,rx,ry){oval(g,x,y,rx,ry,"#426b5270")}
 function pixelBlob(g,x,y,rx,ry,col){for(let j=-ry;j<=ry;j+=4){const w=Math.floor(rx*Math.sqrt(Math.max(0,1-j*j/(ry*ry)))/4)*4;rect(g,x-w,y+j,w*2+4,4,col)}}
-function flower(g,x,y,color,phaseN=0){let sway=Math.sin(time*1.6+phaseN)>0?1:0;rect(g,x,y-5,1,6,"#486b4b");rect(g,x-2,y-2,3,1,"#6c9554");rect(g,x+sway-2,y-8,5,3,color);rect(g,x+sway-1,y-9,3,5,color);rect(g,x+sway,y-7,1,1,"#f9d88e")}
-const blades=[],flowers=[],rocks=[],shrubs=[],butterflies=[];
-const grassColors=["#9cbf7c","#a8c987","#8eae70","#bad298"];
-const flowerColors=["#f5d5de","#db9fc3","#f6e1aa","#ddc0ee","#fff1d0","#cb819f"];
-for(let i=0;i<5000;i++){
- let x=rand()*W,y=rand()*H,dx=Math.abs(x-pathX(y));if(dx<39&&y>190)continue;
+// ===== PRADERA DENSA — v0.7 =====
+// La vegetación se pinta una sola vez sobre el mapa. El movimiento, sendero y puntos de interacción no cambian.
+const flowerPalettes=[
+ {petal:"#f2a4bd",shade:"#c87596",light:"#ffcede",center:"#f8db91",leaf:"#477b59"},
+ {petal:"#c39be5",shade:"#976db9",light:"#e7c7f5",center:"#f5dfa5",leaf:"#4c8561"},
+ {petal:"#fbf0d9",shade:"#dfc8ca",light:"#fff9ed",center:"#e9b953",leaf:"#56865c"},
+ {petal:"#f4c669",shade:"#d99c4e",light:"#ffe699",center:"#db9555",leaf:"#5e895d"},
+ {petal:"#e38eae",shade:"#ba648e",light:"#f8b6c9",center:"#f8d594",leaf:"#477c59"},
+ {petal:"#ac9cdd",shade:"#7966b1",light:"#d5c2f4",center:"#f3d99e",leaf:"#4b7959"}
+];
+function flower(g,f){
+ const x=Math.round(f.x),y=Math.round(f.y),c=flowerPalettes[f.c],s=f.s,kind=f.kind;
+ const a=(dx,dy,w,h,col)=>rect(g,x+dx*s,y+dy*s,w*s,h*s,col);
+ // tall stems, foliage and shadows beneath each flower
+ if(kind===2){
+  a(0,-11,1,12,c.leaf);a(-3,-4,4,1,"#79a879");a(1,-6,3,1,c.leaf);
+  a(-2,-11,4,7,c.shade);a(-1,-13,2,9,c.petal);a(-2,-10,1,2,c.light);a(1,-8,2,2,c.petal);a(-2,-6,2,1,c.petal);a(0,-12,1,2,c.light);
+ }else if(kind===3){
+  a(0,-6,1,7,c.leaf);a(-2,-3,3,1,"#86a970");a(-2,-8,5,3,c.shade);a(-1,-9,3,5,c.petal);a(-2,-8,6,2,c.petal);a(-1,-8,2,1,c.light);a(0,-7,1,1,c.center);
+ }else{
+  a(0,-7,1,8,c.leaf);a(-3,-3,4,1,"#709c66");a(1,-5,3,1,c.leaf);
+  // layered, crisp pixel petals; 5-petal flowers and larger daisies
+  a(-3,-10,7,5,c.shade);a(-2,-11,5,7,c.shade);
+  a(-3,-9,7,3,c.petal);a(-2,-10,5,5,c.petal);a(-1,-11,3,7,c.petal);
+  if(kind===0){a(-2,-10,2,1,c.light);a(1,-9,2,1,c.light);a(-1,-5,3,1,c.light)}
+  else{a(-3,-9,2,1,c.light);a(-1,-11,3,2,c.light);a(2,-8,1,2,c.light)}
+  a(-1,-9,3,3,c.center);a(-1,-9,1,1,"#fff1b5");
+ }
+}
+function glade(x,y){
+ // Leave the blanket itself free of grass and flowers, not a gigantic empty field.
+ return y<307&&y>183&&Math.pow((x-390)/77,2)+Math.pow((y-245)/56,2)<1;
+}
+function meadowZone(x,y){
+ return Math.sin(x*.016+y*.008)+.8*Math.sin(x*.031-y*.013)+.55*Math.cos(y*.021+x*.005);
+}
+const blades=[],flowers=[],rocks=[],shrubs=[],butterflies=[],sakuraTrees=[],petals=[];
+const grassColors=["#84ae73","#92ba7b","#6e9d68","#aed18b","#b9d998","#8ab479"];
+for(let i=0;i<19000;i++){
+ let x=rand()*W,y=rand()*H,dx=Math.abs(x-pathX(y));if(dx<39&&y>190||glade(x,y))continue;
  blades.push({x,y,c:grassColors[Math.floor(rand()*grassColors.length)],n:rand()});
 }
-for(let i=0;i<2350;i++){
- let x=rand()*W,y=rand()*H; if(Math.abs(x-pathX(y))<41&&y>190||y<320&&Math.abs(x-390)<145)continue;
- let cluster=Math.sin(x*.025)*Math.cos(y*.019);if(cluster<-.35&&rand()>.25)continue;
- flowers.push({x,y,c:flowerColors[Math.floor(rand()*flowerColors.length)],p:rand()*6});
+// Dense, overlapping banks of blossoms, with coherent color groups rather than isolated confetti.
+for(let yy=5;yy<H;yy+=8.8)for(let xx=4;xx<W;xx+=8.8){
+ let x=xx+(rand()-.5)*7,y=yy+(rand()-.5)*7,dx=Math.abs(x-pathX(y)),z=meadowZone(x,y);
+ if(dx<40+Math.sin(y*.095)*3&&y>176||glade(x,y))continue;
+ const density=.86+.11*Math.sin(x*.027-y*.015);
+ if(rand()>density)continue;
+ let palette=z>.7?(rand()<.64?0:4):z>-.15?(rand()<.66?1:5):z>-.94?(rand()<.73?2:0):3;
+ if(rand()<.15)palette=Math.floor(rand()*flowerPalettes.length);
+ const kind=(palette===1||palette===5)&&rand()<.56?2:rand()<.25?3:rand()<.5?0:1;
+ const s=rand()<.105?2:1;
+ flowers.push({x,y,c:palette,kind,s});
 }
-for(let i=0;i<75;i++){let x=rand()*W,y=rand()*H;if(Math.abs(x-pathX(y))>65&&!(y<345&&Math.abs(x-390)<150))rocks.push({x,y,s:2+rand()*5})}
-for(let i=0;i<95;i++){let x=rand()*W,y=rand()*H;if((x<65||x>W-65)&&Math.abs(x-pathX(y))>60)shrubs.push({x,y,r:10+Math.floor(rand()*13)})}
-for(let i=0;i<30;i++)butterflies.push({x:rand()*W,y:rand()*H,p:rand()*6,c:rand()>.5?"#ebacd0":"#fff1a7"});
+// Extra irregular flower drifts along both sides of the walk, never over the center of the path.
+for(let y=205;y<H;y+=7){
+ for(let sign of [-1,1]){
+  let x=pathX(y)+sign*(45+rand()*19),yy=y+rand()*5;
+  if(glade(x,yy))continue;
+  const z=meadowZone(x,yy),p=z>.3?0:z>-.6?1:2;
+  flowers.push({x,y:yy,c:rand()<.18?3:p,kind:p===1?2:0,s:rand()<.18?2:1});
+ }
+}
+flowers.sort((a,b)=>a.y-b.y);
+for(let i=0;i<50;i++){let x=rand()*W,y=rand()*H;if(Math.abs(x-pathX(y))>70&&!glade(x,y))rocks.push({x,y,s:2+rand()*4})}
+for(let i=0;i<112;i++){let x=rand()*W,y=rand()*H;if((x<62||x>W-62)&&Math.abs(x-pathX(y))>70&&!glade(x,y))shrubs.push({x,y,r:10+Math.floor(rand()*13)})}
+// Cherry trees decorate the outer edges; the route and interaction zones stay unchanged.
+for(let i=0;i<10;i++){
+ let y=118+i*147;
+ sakuraTrees.push({x:35+rand()*44,y:y+rand()*28,s:.44+rand()*.17,seed:100+i,lav:i%3===1});
+ sakuraTrees.push({x:W-36-rand()*40,y:y+46+rand()*35,s:.43+rand()*.19,seed:300+i,lav:i%4===2});
+}
+for(let i=0;i<42;i++)butterflies.push({x:rand()*W,y:rand()*H,p:rand()*6,c:rand()>.45?"#f2a2c1":"#f9d17d"});
+for(let i=0;i<82;i++)petals.push({x:rand()*W,y:rand()*H,p:rand()*6,s:1+Math.floor(rand()*2)});
 const ground=document.createElement("canvas");ground.width=W;ground.height=H;const gg=ground.getContext("2d");
 function paintGround(){
- rect(gg,0,0,W,H,"#a9c689");
- for(let y=0;y<H;y+=24)for(let x=0;x<W;x+=24){if(rand()>.7)rect(gg,x,y,24,24,rand()>.5?"#a6c386":"#adc98f")}
+ rect(gg,0,0,W,H,"#98bc7e");
+ for(let y=0;y<H;y+=8)for(let x=0;x<W;x+=8){
+  const n=Math.sin(x*.028+y*.007)+.65*Math.cos(y*.031-x*.012)+.26*Math.sin(x*.11+y*.077);
+  let c=n>1.08?"#abc98a":n>.25?"#a2c487":n>-.55?"#97bb7d":"#8db37a";
+  rect(gg,x,y,8,8,c);
+ }
  for(let y=176;y<H;y+=4){
   let p=pathX(y),edge=4*Math.round((Math.sin(y*.095)+Math.cos(y*.061))*1.1);
-  rect(gg,p-42+edge,y,84+Math.sin(y*.05)*7,4,"#bac28b");
-  rect(gg,p-37+edge,y,74+Math.sin(y*.041)*6,4,"#dbc695");
-  rect(gg,p-31+edge,y,63+Math.sin(y*.039)*4,4,"#e6d4a8");
-  if(rand()>.4)rect(gg,p-25+rand()*49,y+1,2+rand()*4,1,"#cbb88e");
+  rect(gg,p-45+edge,y,90+Math.sin(y*.05)*7,4,"#bcc48d");
+  rect(gg,p-37+edge,y,74+Math.sin(y*.041)*6,4,"#d9c394");
+  rect(gg,p-31+edge,y,63+Math.sin(y*.039)*4,4,"#e8d4ae");
+  if(rand()>.36){rect(gg,p-27+rand()*54,y+1,2+rand()*5,1,"#c4af82")}
+  if(rand()>.8){rect(gg,p-28+rand()*56,y+1,2,1,"#f4e2bf")}
  }
- for(let b of blades){rect(gg,b.x,b.y,1,3,b.c);rect(gg,b.x-1,b.y+1,1,1,b.c);if(b.n>.6)rect(gg,b.x+1,b.y+2,2,1,b.c)}
+ for(let b of blades){rect(gg,b.x,b.y,1,3,b.c);rect(gg,b.x-1,b.y+1,1,1,b.c);if(b.n>.5)rect(gg,b.x+1,b.y+2,2,1,b.c)}
  for(let r of rocks){oval(gg,r.x,r.y,r.s+1,2,"#77927a");rect(gg,r.x-r.s,r.y-3,r.s*2,3,"#c1bdac");rect(gg,r.x-r.s+1,r.y-4,r.s,2,"#e5ddc7")}
- for(let b of shrubs){shadow(gg,b.x,b.y+4,b.r,5);pixelBlob(gg,b.x,b.y,b.r,8,"#688d66");pixelBlob(gg,b.x-3,b.y-3,b.r-2,7,"#7da36d");rect(gg,b.x-4,b.y-5,4,2,"#a3bd7a")}
- // Apertura de picnic
- oval(gg,380,201,105,40,"#91ae76");oval(gg,380,246,85,35,"#b6cd91");
+ for(let b of shrubs){shadow(gg,b.x,b.y+4,b.r,5);pixelBlob(gg,b.x,b.y,b.r,8,"#638d65");pixelBlob(gg,b.x-3,b.y-3,b.r-2,7,"#7ca372");rect(gg,b.x-4,b.y-5,4,2,"#a3bd7a")}
+ // Quiet clearing for the picnic, surrounded closely by blossoms.
+ oval(gg,390,245,76,40,"#a9c68a");oval(gg,390,251,68,35,"#b5cc92");
+ for(const f of flowers)flower(gg,f);
+ for(const t of sakuraTrees)drawBloomTree(gg,t.x,t.y,t.s,t.seed,t.lav);
+}
+// A layered cherry blossom tree, drawn at a consistent pixel scale.
+function drawBloomTree(g,x,y,s=1,seed=9898,lav=false){
+ g.save();g.translate(Math.round(x),Math.round(y));g.scale(s,s);
+ shadow(g,0,15,72,18);rect(g,-14,-70,28,76,"#895e55");rect(g,-13,-66,9,75,"#b17b6a");rect(g,7,-65,7,69,"#704b4e");
+ for(let k=0;k<5;k++){rect(g,-9-k*4,-12+k*3,14+k*4,5,"#a27161");rect(g,3,-7+k*2,10+k*4,4,"#82564e")}
+ rect(g,-46,-75,43,10,"#8c5d54");rect(g,4,-83,39,10,"#8c5d54");rect(g,-44,-91,8,23,"#9f6d60");rect(g,38,-99,8,23,"#8b5a54");
+ const b=[[-65,-102,42,32],[-38,-133,45,36],[3,-144,48,43],[47,-127,45,35],[73,-100,35,28],[-8,-91,80,43]];
+ const dark=lav?"#946eb5":"#cb7295",mid=lav?"#b99ad9":"#efa2b8",pale=lav?"#dec7ef":"#f9c1d0",light=lav?"#eddbf4":"#ffdfdf";
+ for(const v of b)pixelBlob(g,v[0],v[1]+3,v[2],v[3],dark);
+ for(const v of b)pixelBlob(g,v[0]-2,v[1]-7,v[2]-4,v[3]-5,mid);
+ for(const v of [[-57,-129,33,20],[-16,-155,38,24],[20,-147,33,25],[51,-119,30,19],[-17,-104,41,20]])pixelBlob(g,v[0],v[1],v[2],v[3],pale);
+ let r=rng(seed);for(let i=0;i<430;i++){
+  let xx=-100+r()*200,yy=-178+r()*112;
+  if(Math.hypot(xx/1.2,yy+125)<65){rect(g,xx,yy,2+r()*4,2,r()>.5?light:dark);if(r()>.92){rect(g,xx-2,yy,5,2,light);rect(g,xx,yy-2,2,5,light);rect(g,xx,yy,1,1,"#f2c882")}}
+ }
+ g.restore();
 }
 paintGround();
 function sprite(g,x,y,a,dir=0,step=0,sitting=false,scale=1){
@@ -314,18 +396,7 @@ function sprite(g,x,y,a,dir=0,step=0,sitting=false,scale=1){
  if(a.hairStyle==="Largo"){rect(g,-7,-28,2,15,hair);rect(g,5,-27,2,14,hair)}
  g.restore();
 }
-function tree(g){
- const x=377,y=199;
- shadow(g,x,y+15,72,18);rect(g,x-14,y-70,28,76,"#86694d");rect(g,x-13,y-66,9,75,"#a4875e");rect(g,x+7,y-65,7,69,"#65553d");
- for(let k=0;k<5;k++){rect(g,x-9-k*4,y-12+k*3,14+k*4,5,"#91714e");rect(g,x+3,y-7+k*2,10+k*4,4,"#765f43")}
- // Tronco y ramas de copa
- rect(g,x-46,y-75,43,10,"#89694c");rect(g,x+4,y-83,39,10,"#89694c");
- const b=[[-65,-102,42,32],[-38,-133,45,36],[3,-144,48,43],[47,-127,45,35],[73,-100,35,28],[-8,-91,80,43]];
- for(let v of b)pixelBlob(g,x+v[0],y+v[1],v[2],v[3],"#527d61");
- for(let v of b)pixelBlob(g,x+v[0]-3,y+v[1]-9,v[2]-4,v[3]-4,"#769f69");
- for(let v of [[-57,-129,33,20],[-16,-155,38,24],[20,-147,33,25],[51,-119,30,19],[-17,-104,41,20]])pixelBlob(g,x+v[0],y+v[1],v[2],v[3],"#8db878");
- let r=rng(9898);for(let i=0;i<290;i++){let xx=x-100+r()*200,yy=y-178+r()*112;if(Math.hypot((xx-x)/1.2,yy-(y-125))<65){rect(g,xx,yy,2+r()*5,2,r()>.6?"#a6c88b":"#668e60");if(r()>.96){rect(g,xx,yy,3,3,"#f1c3c1");rect(g,xx+1,yy+1,1,1,"#e8aa6a")}}}
-}
+function tree(g){drawBloomTree(g,377,199,1,9898,false)}
 function drawPicnic(g){
  const x=picnic.x,y=picnic.y;shadow(g,x,y+7,48,16);
  rect(g,x-37,y-21,74,43,"#b36e77");rect(g,x-35,y-19,70,39,"#f3d9c0");
@@ -347,14 +418,19 @@ function drawSign(g,s){
 function drawWorld(t){
  ctx.clearRect(0,0,VW,VH);ctx.save();ctx.translate(-Math.round(cam.x),-Math.round(cam.y));
  ctx.drawImage(ground,0,0);
- for(let f of flowers)if(f.y>=cam.y-16&&f.y<=cam.y+VH+16&&f.x>=cam.x-16&&f.x<=cam.x+VW+16)flower(ctx,f.x,f.y,f.c,f.p);
  if(cam.y<340){tree(ctx);drawPicnic(ctx)}
  for(let s of signs)if(s.y>cam.y-30&&s.y<cam.y+VH+40)drawSign(ctx,s);
  if(phase!=="start"&&phase!=="customize"&&!finished)sprite(ctx,player.x,player.y,pref,player.dir,Math.sin(walk)*2,false);
  for(let b of butterflies){
   let x=b.x+Math.sin(time*.8+b.p)*11,y=b.y+Math.cos(time*.9+b.p)*7;
   if(y<cam.y||y>cam.y+VH||x<cam.x||x>cam.x+VW)continue;
-  let wing=Math.sin(time*9+b.p)>0?3:1;rect(ctx,x-wing,y,wing,2,b.c);rect(ctx,x+1,y,wing,2,b.c);rect(ctx,x,y,1,3,"#806d74")
+  let w=Math.sin(time*9+b.p)>0?4:2;rect(ctx,x-w,y-2,w,5,"#865b76");rect(ctx,x+1,y-2,w,5,"#865b76");rect(ctx,x-w+1,y-1,Math.max(1,w-1),3,b.c);rect(ctx,x+1,y-1,Math.max(1,w-1),3,b.c);rect(ctx,x,y,1,4,"#765b68");rect(ctx,x-w+1,y-1,1,1,"#fff0d8")
+ }
+ // Soft falling petals, only a small animated overlay over the cached meadow.
+ for(const p of petals){
+  const x=(p.x+time*3+Math.sin(time*.75+p.p)*11)%W,y=(p.y+time*5)%H;
+  if(x<cam.x||x>cam.x+VW||y<cam.y||y>cam.y+VH)continue;
+  const c=p.p>3?"#f6c6d7":"#f7e1ba";rect(ctx,x,y,p.s+1,1,c);rect(ctx,x+1,y+1,p.s,1,c);
  }
  if(finished){for(let i=0;i<50;i++){let x=330+((i*43)%127)+Math.sin(i+time*.7)*11,y=100+((i*31)%195)+Math.cos(i+time*.8)*8;let a=.35+.6*(.5+.5*Math.sin(time*2+i));ctx.globalAlpha=a;rect(ctx,x,y,2,2,"#fff3b0");ctx.globalAlpha=1}}
  ctx.restore();

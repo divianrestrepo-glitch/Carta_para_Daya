@@ -1,6 +1,6 @@
 # Un mensaje para ti
 
-Minijuego web original de fin de año. Versión 0.6.
+Minijuego web original de fin de año. Versión 0.7.
 
 ## Probar
 El juego está en `index.html`. No necesita instalar dependencias ni ejecutar un servidor: descarga el repositorio completo y abre el archivo en el navegador. La ilustración de portada está en assets/daya-divian-v05.webp.
@@ -17,3 +17,6 @@ Antes de enviar el enlace, sustituir el contenido provisional, revisar la experi
 
 ## Vestidor (v0.6)
 El modelo de referencia se conserva en `assets/avatar-base.webp` (832 × 1248, transparencia original). `assets/wardrobe.js` define las ocho categorías. Las prendas aún no se han añadido porque el catálogo será definido por Divian. Cada prenda se superpone sobre el modelo mediante un archivo transparente del mismo tamaño y alineación. Los vestidos son incompatibles con camisas y partes inferiores. La selección se conserva al volver a la portada durante la misma sesión; el sprite del recorrido sigue provisional mientras se dibujan las prendas.
+
+## Paisaje (v0.7)
+La pradera usa bancos densos de flores, césped variado, árboles de flor rosados y lavanda, mariposas y pétalos. La decoración está precalculada en el lienzo del mapa para reducir el trabajo de dibujo por cuadro. Sendero, carteles, controles y escena del picnic conservan su funcionamiento.
