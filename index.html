@@ -160,6 +160,10 @@ p{line-height:1.5}
 /* v0.8: cuadrícula de peinados seleccionable, con desplazamiento propio. */
 .wardrobe-items{flex:1;scrollbar-color:#b397d0 #f6e6f8;scrollbar-width:thin}
 @media(min-width:861px){.wardrobe-item{min-height:135px}.wardrobe-item .item-art{height:86px}.wardrobe-item .item-art img{max-height:86px}}
+
+/* La sombra acompaña el lienzo del avatar en cualquier altura de pantalla. */
+.wardrobe-preview::before{display:none}
+.avatar-stage::before{content:"";position:absolute;z-index:1;width:68%;height:3.6%;left:16%;bottom:3%;background:#a68abe45;border-radius:50%;pointer-events:none}
 </style>
 </head>
 <body>
