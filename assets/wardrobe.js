@@ -1,5 +1,5 @@
-/* Catálogo editable del vestidor de Daya — versión 0.10.
- * 50 peinados, 20 accesorios de cabello y 10 camisas suministrados por Divian.
+/* Catálogo editable del vestidor de Daya — versión 0.11.
+ * 50 peinados, 20 accesorios de cabello, 10 camisas y 16 collares suministrados por Divian.
  * Cada item: {id:"id-unico",label:"Nombre",src:"assets/wardrobe/item.webp",
  * thumbnail:"assets/wardrobe/miniatura.webp", backSrc:"assets/wardrobe/pelo-trasero.webp"}
  * thumbnail y backSrc son opcionales; backSrc se usa con peinados que tienen parte trasera.
@@ -521,7 +521,104 @@ window.DAYA_WARDROBE={
     "maskSrc": "assets/wardrobe/hairAccessory/20_gorra_capitan_cuero_negro/20_gorra_capitan_cuero_negro_mascara_cabello.png"
   }
 ],
- necklace:[],
+ necklace:[
+  {
+    "id": "01_flor_resina_roja",
+    "label": "Collar Flor Hueca de Resina Roja",
+    "src": "assets/wardrobe/necklace/01_flor_resina_roja/01_flor_resina_roja_delante.png",
+    "thumbnail": "assets/wardrobe/necklace/01_flor_resina_roja/01_flor_resina_roja_icono.png"
+  },
+  {
+    "id": "02_flor_resina_rosa_malva",
+    "label": "Collar Flor Hueca de Resina Rosa Malva",
+    "src": "assets/wardrobe/necklace/02_flor_resina_rosa_malva/02_flor_resina_rosa_malva_delante.png",
+    "thumbnail": "assets/wardrobe/necklace/02_flor_resina_rosa_malva/02_flor_resina_rosa_malva_icono.png"
+  },
+  {
+    "id": "03_flor_resina_verde_matcha",
+    "label": "Collar Flor Hueca de Resina Verde Matcha",
+    "src": "assets/wardrobe/necklace/03_flor_resina_verde_matcha/03_flor_resina_verde_matcha_delante.png",
+    "thumbnail": "assets/wardrobe/necklace/03_flor_resina_verde_matcha/03_flor_resina_verde_matcha_icono.png"
+  },
+  {
+    "id": "04_flor_resina_celeste",
+    "label": "Collar Flor Hueca de Resina Celeste",
+    "src": "assets/wardrobe/necklace/04_flor_resina_celeste/04_flor_resina_celeste_delante.png",
+    "thumbnail": "assets/wardrobe/necklace/04_flor_resina_celeste/04_flor_resina_celeste_icono.png"
+  },
+  {
+    "id": "05_flor_resina_amarilla_miel",
+    "label": "Collar Flor Hueca de Resina Amarilla Miel",
+    "src": "assets/wardrobe/necklace/05_flor_resina_amarilla_miel/05_flor_resina_amarilla_miel_delante.png",
+    "thumbnail": "assets/wardrobe/necklace/05_flor_resina_amarilla_miel/05_flor_resina_amarilla_miel_icono.png"
+  },
+  {
+    "id": "06_flor_resina_blanca_cristal",
+    "label": "Collar Flor Hueca de Resina Blanca Cristal",
+    "src": "assets/wardrobe/necklace/06_flor_resina_blanca_cristal/06_flor_resina_blanca_cristal_delante.png",
+    "thumbnail": "assets/wardrobe/necklace/06_flor_resina_blanca_cristal/06_flor_resina_blanca_cristal_icono.png"
+  },
+  {
+    "id": "07_corazon_cristal_tornasol",
+    "label": "Collar Corazón Cristal Tornasol (Aurora)",
+    "src": "assets/wardrobe/necklace/07_corazon_cristal_tornasol/07_corazon_cristal_tornasol_delante.png",
+    "thumbnail": "assets/wardrobe/necklace/07_corazon_cristal_tornasol/07_corazon_cristal_tornasol_icono.png"
+  },
+  {
+    "id": "08_corazon_cristal_rosa",
+    "label": "Collar Corazón Cristal Rosa Cuarzo",
+    "src": "assets/wardrobe/necklace/08_corazon_cristal_rosa/08_corazon_cristal_rosa_delante.png",
+    "thumbnail": "assets/wardrobe/necklace/08_corazon_cristal_rosa/08_corazon_cristal_rosa_icono.png"
+  },
+  {
+    "id": "09_corazon_cristal_azul_zafiro",
+    "label": "Collar Corazón Cristal Azul Zafiro",
+    "src": "assets/wardrobe/necklace/09_corazon_cristal_azul_zafiro/09_corazon_cristal_azul_zafiro_delante.png",
+    "thumbnail": "assets/wardrobe/necklace/09_corazon_cristal_azul_zafiro/09_corazon_cristal_azul_zafiro_icono.png"
+  },
+  {
+    "id": "10_corazon_cristal_rojo_rubi",
+    "label": "Collar Corazón Cristal Rojo Rubí",
+    "src": "assets/wardrobe/necklace/10_corazon_cristal_rojo_rubi/10_corazon_cristal_rojo_rubi_delante.png",
+    "thumbnail": "assets/wardrobe/necklace/10_corazon_cristal_rojo_rubi/10_corazon_cristal_rojo_rubi_icono.png"
+  },
+  {
+    "id": "11_corazon_cristal_negro_onix",
+    "label": "Collar Corazón Cristal Negro Ónix",
+    "src": "assets/wardrobe/necklace/11_corazon_cristal_negro_onix/11_corazon_cristal_negro_onix_delante.png",
+    "thumbnail": "assets/wardrobe/necklace/11_corazon_cristal_negro_onix/11_corazon_cristal_negro_onix_icono.png"
+  },
+  {
+    "id": "12_estrella_lunares_clave_sol",
+    "label": "Collar Estrella de Lunares y Clave de Sol",
+    "src": "assets/wardrobe/necklace/12_estrella_lunares_clave_sol/12_estrella_lunares_clave_sol_delante.png",
+    "thumbnail": "assets/wardrobe/necklace/12_estrella_lunares_clave_sol/12_estrella_lunares_clave_sol_icono.png"
+  },
+  {
+    "id": "13_cuentas_marinas_pececito_azul",
+    "label": "Collar Cuentas Marinas con Pececito Azul",
+    "src": "assets/wardrobe/necklace/13_cuentas_marinas_pececito_azul/13_cuentas_marinas_pececito_azul_delante.png",
+    "thumbnail": "assets/wardrobe/necklace/13_cuentas_marinas_pececito_azul/13_cuentas_marinas_pececito_azul_icono.png"
+  },
+  {
+    "id": "14_macrame_manzana_verde",
+    "label": "Collar Macramé Trinket con Manzana Verde",
+    "src": "assets/wardrobe/necklace/14_macrame_manzana_verde/14_macrame_manzana_verde_delante.png",
+    "thumbnail": "assets/wardrobe/necklace/14_macrame_manzana_verde/14_macrame_manzana_verde_icono.png"
+  },
+  {
+    "id": "15_macrame_manzana_roja",
+    "label": "Collar Macramé Trinket con Manzana Roja",
+    "src": "assets/wardrobe/necklace/15_macrame_manzana_roja/15_macrame_manzana_roja_delante.png",
+    "thumbnail": "assets/wardrobe/necklace/15_macrame_manzana_roja/15_macrame_manzana_roja_icono.png"
+  },
+  {
+    "id": "16_bohemio_flor_ceramica_borlas",
+    "label": "Collar Bohemio Flor Cerámica con Borlas",
+    "src": "assets/wardrobe/necklace/16_bohemio_flor_ceramica_borlas/16_bohemio_flor_ceramica_borlas_delante.png",
+    "thumbnail": "assets/wardrobe/necklace/16_bohemio_flor_ceramica_borlas/16_bohemio_flor_ceramica_borlas_icono.png"
+  }
+],
  top:[
   {
     "id": "01_abrigo_cuello_alto_negro",
