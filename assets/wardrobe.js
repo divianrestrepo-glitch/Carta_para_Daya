@@ -1,5 +1,5 @@
-/* Catálogo editable del vestidor de Daya — versión 0.9.
- * 50 peinados y 20 accesorios de cabello suministrados por Divian.
+/* Catálogo editable del vestidor de Daya — versión 0.10.
+ * 50 peinados, 20 accesorios de cabello y 10 camisas suministrados por Divian.
  * Cada item: {id:"id-unico",label:"Nombre",src:"assets/wardrobe/item.webp",
  * thumbnail:"assets/wardrobe/miniatura.webp", backSrc:"assets/wardrobe/pelo-trasero.webp"}
  * thumbnail y backSrc son opcionales; backSrc se usa con peinados que tienen parte trasera.
@@ -522,7 +522,68 @@ window.DAYA_WARDROBE={
   }
 ],
  necklace:[],
- top:[],
+ top:[
+  {
+    "id": "01_abrigo_cuello_alto_negro",
+    "label": "Abrigo Negro de Cuello Alto Asimétrico",
+    "src": "assets/wardrobe/top/01_abrigo_cuello_alto_negro/01_abrigo_cuello_alto_negro_delante.png",
+    "thumbnail": "assets/wardrobe/top/01_abrigo_cuello_alto_negro/01_abrigo_cuello_alto_negro_icono.png"
+  },
+  {
+    "id": "02_top_rosa_manga_larga_grafico",
+    "label": "Top Rosa Manga Larga Y2K con Gráfico",
+    "src": "assets/wardrobe/top/02_top_rosa_manga_larga_grafico/02_top_rosa_manga_larga_grafico_delante.png",
+    "thumbnail": "assets/wardrobe/top/02_top_rosa_manga_larga_grafico/02_top_rosa_manga_larga_grafico_icono.png"
+  },
+  {
+    "id": "03_bolero_menta_camiseta_blanca",
+    "label": "Bolero Menta Pastel sobre Camisola Blanca",
+    "src": "assets/wardrobe/top/03_bolero_menta_camiseta_blanca/03_bolero_menta_camiseta_blanca_delante.png",
+    "thumbnail": "assets/wardrobe/top/03_bolero_menta_camiseta_blanca/03_bolero_menta_camiseta_blanca_icono.png"
+  },
+  {
+    "id": "04_halter_malva_argollas_panuelo",
+    "label": "Top Halter Malva con Argollas y Pañuelo",
+    "src": "assets/wardrobe/top/04_halter_malva_argollas_panuelo/04_halter_malva_argollas_panuelo_delante.png",
+    "thumbnail": "assets/wardrobe/top/04_halter_malva_argollas_panuelo/04_halter_malva_argollas_panuelo_icono.png"
+  },
+  {
+    "id": "05_camisola_menta_volantes_esmeralda",
+    "label": "Camisola Babydoll Menta y Volantes Esmeralda",
+    "src": "assets/wardrobe/top/05_camisola_menta_volantes_esmeralda/05_camisola_menta_volantes_esmeralda_delante.png",
+    "thumbnail": "assets/wardrobe/top/05_camisola_menta_volantes_esmeralda/05_camisola_menta_volantes_esmeralda_icono.png"
+  },
+  {
+    "id": "06_camiseta_rayas_rosa_encaje",
+    "label": "Camiseta a Rayas Rosa Viejo con Encaje",
+    "src": "assets/wardrobe/top/06_camiseta_rayas_rosa_encaje/06_camiseta_rayas_rosa_encaje_delante.png",
+    "thumbnail": "assets/wardrobe/top/06_camiseta_rayas_rosa_encaje/06_camiseta_rayas_rosa_encaje_icono.png"
+  },
+  {
+    "id": "07_top_gris_canale_lunares_mono",
+    "label": "Top Gris Canalé con Lunares, Moño y Peplum",
+    "src": "assets/wardrobe/top/07_top_gris_canale_lunares_mono/07_top_gris_canale_lunares_mono_delante.png",
+    "thumbnail": "assets/wardrobe/top/07_top_gris_canale_lunares_mono/07_top_gris_canale_lunares_mono_icono.png"
+  },
+  {
+    "id": "08_top_hombros_descubiertos_rayas_lazos",
+    "label": "Top Hombros Descubiertos a Rayas con Lazos",
+    "src": "assets/wardrobe/top/08_top_hombros_descubiertos_rayas_lazos/08_top_hombros_descubiertos_rayas_lazos_delante.png",
+    "thumbnail": "assets/wardrobe/top/08_top_hombros_descubiertos_rayas_lazos/08_top_hombros_descubiertos_rayas_lazos_icono.png"
+  },
+  {
+    "id": "09_camiseta_doble_manga_verde_y2k",
+    "label": "Camiseta Doble Manga Verde Matcha Y2K",
+    "src": "assets/wardrobe/top/09_camiseta_doble_manga_verde_y2k/09_camiseta_doble_manga_verde_y2k_delante.png",
+    "thumbnail": "assets/wardrobe/top/09_camiseta_doble_manga_verde_y2k/09_camiseta_doble_manga_verde_y2k_icono.png"
+  },
+  {
+    "id": "10_blusa_cruzada_rosa_lazo_cintura",
+    "label": "Blusa Cruzada Rosa Pastel con Lazo en Cintura",
+    "src": "assets/wardrobe/top/10_blusa_cruzada_rosa_lazo_cintura/10_blusa_cruzada_rosa_lazo_cintura_delante.png",
+    "thumbnail": "assets/wardrobe/top/10_blusa_cruzada_rosa_lazo_cintura/10_blusa_cruzada_rosa_lazo_cintura_icono.png"
+  }
+],
  bottom:[],
  shoes:[],
  socks:[],
