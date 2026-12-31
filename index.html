@@ -156,6 +156,10 @@ p{line-height:1.5}
 @media(max-width:860px){#customize{padding:12px}#customize.on{align-items:flex-start}#customize .wardrobe-window{max-width:580px;max-height:none;width:100%;margin:auto 0}.wardrobe-main{display:grid;grid-template-columns:1fr;grid-template-areas:"avatar" "tabs" "closet";overflow:visible}.wardrobe-visual{grid-area:avatar;border-bottom:3px solid #a58bc4;padding:10px 14px}.wardrobe-preview{min-height:270px}.avatar-stage{height:min(36dvh,330px);min-height:260px}.wardrobe-sidebar{grid-area:tabs;border-right:0;border-bottom:3px solid #a58bc4;overflow:visible;padding:10px 12px}.wardrobe-label{margin-bottom:4px}.wardrobe-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.wardrobe-tab{min-height:38px;padding:5px 6px;font-size:11px}.wardrobe-tab canvas{width:23px;height:23px}.wardrobe-closet{grid-area:closet;border-right:0;padding:13px;min-height:180px}.wardrobe-closet-header{margin-bottom:10px;padding-bottom:8px}.wardrobe-closet-header h3{font-size:16px}.wardrobe-items{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-height:300px}.wardrobe-item{min-height:94px;padding:5px;font-size:10px;gap:4px}.wardrobe-item .item-art{height:50px}.wardrobe-item .item-art img{max-height:50px}.wardrobe-empty{margin-top:10px;padding:8px}.wardrobe-footer{flex-wrap:wrap;justify-content:space-between;gap:8px;padding:9px 10px}.wardrobe-foot-left,.wardrobe-foot-right{gap:6px}.wardrobe-btn{font-size:11px;padding:8px 9px}.wardrobe-btn.go{font-size:12px;padding:11px 10px}.wardrobe-version{font-size:9px}.wardrobe-titlebar{padding:10px 12px}.wardrobe-titlebar h2{font-size:16px}.wardrobe-titlebar .title-pixels{font-size:10px}}
 @media(max-width:380px){.wardrobe-tabs{gap:4px}.wardrobe-tab{font-size:10px}.wardrobe-footer{justify-content:center}.wardrobe-foot-left,.wardrobe-foot-right{width:100%;justify-content:space-between}.wardrobe-foot-right .go{flex:1}}
 
+
+/* v0.8: cuadrícula de peinados seleccionable, con desplazamiento propio. */
+.wardrobe-items{flex:1;scrollbar-color:#b397d0 #f6e6f8;scrollbar-width:thin}
+@media(min-width:861px){.wardrobe-item{min-height:135px}.wardrobe-item .item-art{height:86px}.wardrobe-item .item-art img{max-height:86px}}
 </style>
 </head>
 <body>
@@ -168,7 +172,7 @@ p{line-height:1.5}
     <figure class="pair-panel"><div class="pair-art"><img src="assets/daya-divian-v05.webp" alt="Daya y Divian juntas, ilustradas en estilo chibi pixel art"></div><figcaption class="pair-names"><span>Daya</span><span class="heart">♥</span><span>Divian</span></figcaption></figure>
     <div class="start-copy"><p class="overline">Antes de que termine el año</p><h1>Un mensaje<br>para ti.</h1><button id="startBtn" class="startBtn">Comenzar <span aria-hidden="true">→</span></button></div>
    </div>
-   <footer class="start-footer"><span>Versión 0.7</span><span class="hearts" aria-hidden="true">♥ ♡ ♥</span></footer>
+   <footer class="start-footer"><span>Versión 0.8</span><span class="hearts" aria-hidden="true">♥ ♡ ♥</span></footer>
   </main>
  </section>
  <section id="customize" class="screen" aria-label="Personalizar personaje">
@@ -199,7 +203,7 @@ p{line-height:1.5}
     </div>
    </section>
   </div>
-  <footer class="wardrobe-footer"><div class="wardrobe-foot-left"><span class="wardrobe-version">Versión 0.7</span><button class="wardrobe-btn" id="backBtn" type="button">Volver</button></div><div class="wardrobe-foot-right"><button id="wardrobeReset" class="wardrobe-btn" type="button">Quitar todo</button><button class="wardrobe-btn go" id="playBtn" type="button">Iniciar aventura →</button></div></footer>
+  <footer class="wardrobe-footer"><div class="wardrobe-foot-left"><span class="wardrobe-version">Versión 0.8</span><button class="wardrobe-btn" id="backBtn" type="button">Volver</button></div><div class="wardrobe-foot-right"><button id="wardrobeReset" class="wardrobe-btn" type="button">Quitar todo</button><button class="wardrobe-btn go" id="playBtn" type="button">Iniciar aventura →</button></div></footer>
  </main>
  </section>
  <div id="hud"><div id="progress" class="hudBox"></div><button id="menuBtn" aria-label="Pausar juego">Ⅱ</button></div>
@@ -475,28 +479,28 @@ function refreshPreview(){
  const selected=wardrobeCategories.map(c=>selectedItem(c.key)?.label).filter(Boolean);
  $("avatarStage").setAttribute("aria-label","Personaje personalizado"+(selected.length?": "+selected.join(", "):" con la base sin prendas adicionales"));
 }
-function renderWardrobe(){
+function renderWardrobe(resetScroll=false){
  const tabs=$("wardrobeTabs");tabs.replaceChildren();
  for(const c of wardrobeCategories){
   const b=document.createElement("button");b.type="button";b.className="wardrobe-tab"+(c.key===activeWardrobeCategory?" active":"");b.dataset.category=c.key;b.setAttribute("aria-pressed",String(c.key===activeWardrobeCategory));
   const icon=document.createElement("canvas");icon.width=12;icon.height=12;icon.setAttribute("aria-hidden","true");paintWardrobeIcon(icon,c.icon);
   const label=document.createElement("span");label.textContent=c.label;b.append(icon,label);
   if(wardrobeSelection[c.key]!==null){const mark=document.createElement("span");mark.className="equipped";mark.textContent="♥";mark.setAttribute("aria-label","equipado");b.append(mark)}
-  b.onclick=()=>{activeWardrobeCategory=c.key;renderWardrobe()};tabs.append(b);
+  b.onclick=()=>{const changed=activeWardrobeCategory!==c.key;activeWardrobeCategory=c.key;renderWardrobe(changed)};tabs.append(b);
  }
  const category=wardrobeCategories.find(c=>c.key===activeWardrobeCategory),items=itemsFor(category.key);
  $("wardrobeCategoryTitle").textContent=category.label;
  $("wardrobeCount").textContent=items.length+" "+(items.length===1?"opción":"opciones");
- const box=$("wardrobeItems");box.replaceChildren();
+ const box=$("wardrobeItems"),previousScroll=resetScroll?0:box.scrollTop;box.replaceChildren();
  function addItem(item){
   const id=item?.id??null,b=document.createElement("button");b.type="button";b.className="wardrobe-item"+(wardrobeSelection[category.key]===id?" selected":"");
   b.setAttribute("aria-pressed",String(wardrobeSelection[category.key]===id));b.dataset.item=id??"none";
   const art=document.createElement("span");art.className="item-art";
-  if(item?.thumbnail||item?.src){const image=document.createElement("img");image.src=item.thumbnail||item.src;image.alt="";art.append(image)}else{const empty=document.createElement("span");empty.className="no-art";empty.textContent="—";art.append(empty)}
+  if(item?.thumbnail||item?.src){const image=document.createElement("img");image.loading="lazy";image.decoding="async";image.src=item.thumbnail||item.src;image.alt="";art.append(image)}else{const empty=document.createElement("span");empty.className="no-art";empty.textContent="—";art.append(empty)}
   const name=document.createElement("span");name.className="item-name";name.textContent=item?.label||category.none;
   b.append(art,name);b.onclick=()=>setWardrobeItem(category.key,id);box.append(b)
  }
- addItem(null);items.forEach(addItem);
+ addItem(null);items.forEach(addItem);box.scrollTop=previousScroll;
  $("wardrobeEmpty").hidden=items.length>0;
  $("wardrobeEmpty").textContent="Todavía no hay opciones añadidas a esta categoría.";
  refreshPreview();

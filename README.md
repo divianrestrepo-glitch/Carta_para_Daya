@@ -1,6 +1,6 @@
 # Un mensaje para ti
 
-Minijuego web original de fin de año. Versión 0.7.
+Minijuego web original de fin de año. Versión 0.8.
 
 ## Probar
 El juego está en `index.html`. No necesita instalar dependencias ni ejecutar un servidor: descarga el repositorio completo y abre el archivo en el navegador. La ilustración de portada está en assets/daya-divian-v05.webp.
@@ -16,7 +16,7 @@ Al comienzo del script dentro de `index.html`, el objeto `CONTENT` contiene seis
 Antes de enviar el enlace, sustituir el contenido provisional, revisar la experiencia y publicar la rama main mediante un servicio de hosting estático, por ejemplo GitHub Pages. El repositorio está conectado a Netlify. Aunque el repositorio sea privado, el sitio publicado puede ser accesible mediante su enlace; no almacenar contenido confidencial en archivos públicos del sitio.
 
 ## Vestidor (v0.6)
-El modelo de referencia se conserva en `assets/avatar-base.webp` (832 × 1248, transparencia original). `assets/wardrobe.js` define las ocho categorías. Las prendas aún no se han añadido porque el catálogo será definido por Divian. Cada prenda se superpone sobre el modelo mediante un archivo transparente del mismo tamaño y alineación. Los vestidos son incompatibles con camisas y partes inferiores. La selección se conserva al volver a la portada durante la misma sesión; el sprite del recorrido sigue provisional mientras se dibujan las prendas.
+El modelo de referencia se conserva en `assets/avatar-base.webp` (832 × 1248, transparencia original). `assets/wardrobe.js` define las ocho categorías. Se incorporaron 50 peinados originales con capa delantera, trasera e icono; las otras categorías siguen pendientes. Cada prenda se superpone sobre el modelo mediante un archivo transparente del mismo tamaño y alineación. Los vestidos son incompatibles con camisas y partes inferiores. La selección se conserva al volver a la portada durante la misma sesión; el sprite del recorrido sigue provisional mientras se completan las prendas.
 
 ## Paisaje (v0.7)
 La pradera usa bancos densos de flores, césped variado, árboles de flor rosados y lavanda, mariposas y pétalos. La decoración está precalculada en el lienzo del mapa para reducir el trabajo de dibujo por cuadro. Sendero, carteles, controles y escena del picnic conservan su funcionamiento.
