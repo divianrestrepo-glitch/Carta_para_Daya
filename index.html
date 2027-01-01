@@ -60,6 +60,7 @@ p{line-height:1.5}
 .letter-card h2{font-size:40px;margin:6px 0 21px}.letter-card p{font-size:18px;white-space:pre-wrap}
 .letter-card .signature{font-style:italic;text-align:right;color:#a36178}
 .letter-card .primary{display:block;margin:24px auto 5px}
+.letter-card{width:min(100%,560px);overscroll-behavior:contain;scrollbar-color:#c49aa7 #fff3dd}.letter-card:focus{outline:5px double #f6e1bb}#letterBody p:last-child{font-weight:bold}
 #touch{display:none;position:absolute;bottom:max(12px,env(safe-area-inset-bottom));left:12px;right:12px;justify-content:space-between;align-items:end;pointer-events:none}
 .dpad{display:grid;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(3,44px);gap:2px}.ctrl{pointer-events:auto;touch-action:none;border:2px solid #fff4dd9e;background:#314f43bc;color:white;border-radius:8px;font-size:20px;font-family:monospace;user-select:none}
 #action{font:700 12px ui-monospace,monospace;border-radius:50%;width:66px;height:66px;background:#916578de}
@@ -301,7 +302,7 @@ p{line-height:1.5}
     <figure class="pair-panel"><div class="pair-art"><img src="assets/daya-divian-v05.webp" alt="Daya y Divian juntas, ilustradas en estilo chibi pixel art"></div><figcaption class="pair-names"><span>Daya</span><span class="heart">♥</span><span>Divian</span></figcaption></figure>
     <div class="start-copy"><p class="overline">Antes de que termine el año</p><h1>Un mensaje<br>para ti.</h1><button id="startBtn" class="startBtn">Comenzar <span aria-hidden="true">→</span></button></div>
    </div>
-   <footer class="start-footer"><span>Versión 0.24</span><span class="hearts" aria-hidden="true">♥ ♡ ♥</span></footer>
+   <footer class="start-footer"><span>Versión 0.25</span><span class="hearts" aria-hidden="true">♥ ♡ ♥</span></footer>
   </main>
  </section>
  <section id="customize" class="screen" aria-label="Personalizar personaje">
@@ -340,7 +341,7 @@ p{line-height:1.5}
     </div>
    </section>
   </div>
-  <footer class="wardrobe-footer"><div class="wardrobe-foot-left"><span class="wardrobe-version">Versión 0.24</span><button class="wardrobe-btn" id="backBtn" type="button">Volver</button></div><div class="wardrobe-foot-right"><button id="wardrobeReset" class="wardrobe-btn" type="button">Quitar todo</button><button class="wardrobe-btn go" id="playBtn" type="button">Iniciar aventura →</button></div></footer>
+  <footer class="wardrobe-footer"><div class="wardrobe-foot-left"><span class="wardrobe-version">Versión 0.25</span><button class="wardrobe-btn" id="backBtn" type="button">Volver</button></div><div class="wardrobe-foot-right"><button id="wardrobeReset" class="wardrobe-btn" type="button">Quitar todo</button><button class="wardrobe-btn go" id="playBtn" type="button">Iniciar aventura →</button></div></footer>
  </main>
  </section>
 
@@ -375,8 +376,8 @@ p{line-height:1.5}
    <div class="foot"><button id="next" type="button">Continuar ▸</button></div>
   </div>
  </div>
- <section id="letter" class="screen" aria-label="Carta final"><article class="letter-card">
-  <div class="pixel eyebrow">31 de diciembre · 2026</div><h2>Para <span id="letterName">Daya</span>,</h2><div id="letterBody"></div><p id="signature" class="signature"></p>
+ <section id="letter" class="screen" aria-label="Carta final"><article class="letter-card" id="letterCard" tabindex="0" aria-label="Carta de fin de año">
+  <div class="pixel eyebrow">31 de diciembre · 2026</div><h2>Para <span id="letterName">Daya</span> ♡</h2><div id="letterBody"></div><p id="signature" class="signature"></p>
   <button id="closeLetter" class="primary">Volver al picnic ♡</button>
  </article></section>
  <section id="pause" class="screen"><div class="card"><h2>Un momentito</h2><p class="help">Camina con las flechas, WASD o los controles táctiles. Acércate a los carteles para leerlos. Sigue el sendero.</p><button id="resumeBtn" class="primary">Continuar</button><br><button class="secondary" id="resetBtn">Volver al inicio</button></div></section>
@@ -386,7 +387,7 @@ p{line-height:1.5}
 <script src="assets/adventure/sprite.js?v=0.17"></script>
 <script>
 "use strict";
-// ===== TEXTOS PROVISIONALES: sustituir aquí antes de compartir el juego =====
+// ===== MENSAJES Y CARTA DE FIN DE AÑO =====
 const CONTENT = {
  intro:[
   "Daya, te hice este pequeño espacio virtual para agradecerte por tu amistad y desearte lo mejor para este año nuevo.",
@@ -402,9 +403,20 @@ const CONTENT = {
   "Y ahora, aunque no podamos estar juntas en persona y esta no sea una carta física, espero que este espacio me permita expresar, simbólicamente, todo lo que pienso."
  ],
  encounter:["¡Llegaste! Espero que hayas disfrutado el camino.","Quería regalarte una carta antes de que terminara el año.","Tengo algo para ti. ♡"],
- // Esto es un marcador de posición, no la carta definitiva.
- letter:["Este espacio está reservado para la carta de fin de año. Se completará antes de compartir el juego."],
- signature:"Con cariño, Divian"
+ // Carta de fin de año: versión aprobada por Divian.
+ letter:[
+  "Espero que hayas disfrutado de todo este recorrido hasta llegar aquí. No soy muy buena expresándome, pero contigo he descubierto que estos pequeños mensajes son la forma que mejor me funciona para decir las cosas que a veces no sé cómo expresar.",
+  "Como te dije, me siento muy feliz de haber compartido este año a tu lado. Aunque estemos lejos la una de la otra, todos esos momentos que hemos pasado jugando, hablando, chismeando, riéndonos, trabajando y aprendiendo juntas se han vuelto demasiado valiosos para mí. Me gusta mucho cómo algo tan sencillo como reunirnos un rato puede alegrarme el día.",
+  "Lo que más deseo para este nuevo año es seguir estando a tu lado, seguir escuchándote, escuchando tu risa, tus chistes, tus pensamientos y todas esas cosas que tienes por contar. Quisiera seguir conociéndote un poquito más cada día. Me hace mucha ilusión pensar en todos los momentos que todavía nos quedan por compartir.",
+  "También deseo poder apoyarte en todo lo que esté a mi alcance. Aunque no esté cerca, Daya, quiero que sepas que cuentas conmigo. Sé que no eres mucho de hablar de tu vida, pero, aun así, cada vez que quieras desahogarte, distraerte o simplemente tener un poquito de compañía, ya sabes que puedes buscarme.",
+  "No sabes cuánto me encantaría poder hacer más por ti. Me nace del corazón ayudarte o hacerte sonreír, aunque sea con un frappé cada vez que pueda. Ojalá este año pueda tener muchos más detalles contigo, porque, más allá de lo material, es una de las formas que he encontrado de demostrarte mi cariño a pesar de la distancia.",
+  "Deseo de todo corazón que este año logres muchas cosas. Espero que puedas organizar tus papeles y cumplir ese sueño que tienes de estudiar. Me hará muy feliz verte alcanzar aquello que tanto deseas y, en lo que pueda ayudarte, allí estaré. Confío muchísimo en ti y en todo lo que eres capaz de hacer.",
+  "Has llegado a ocupar un lugar muy importante en mi corazón. Incluso ahora, mientras hago esta pequeña carta, no dejo de sonreír al pensar en ti y en todo lo que hemos compartido. Es curioso cómo, a pesar de estar tan lejos, has conseguido estar tan presente en mis días. La verdad, no he conocido a nadie como tú.",
+  "Y si hay algo que me hace especial ilusión de este nuevo año, es la posibilidad de conocerte en persona. No sabes lo feliz que me haría eso, Daya. Poder compartir contigo todos esos pequeños momentos que tanto disfruto, pero esta vez sin una pantalla de por medio.",
+  "Con esa ilusión cierro esta carta, deseándote lo mejor para este nuevo año y recordándote lo mucho que te quiero.",
+  "Feliz año nuevo, Daya. ♡"
+ ],
+ signature:"Con mucho cariño,\n\nDivian."
 };
 // ===== JUEGO =====
 const $=id=>document.getElementById(id), C=$("scene"), ctx=C.getContext("2d");
@@ -849,7 +861,7 @@ function interact(){
  if(nearPicnic()){showDialog("Divian",CONTENT.encounter,()=>openLetter(),"encounter");return}
 }
 $("action").onclick=interact;
-function openLetter(){letterOpened=true;phase="letter";gameUI(false);$("letterName").textContent=pref.name;$("letterBody").replaceChildren();for(let text of CONTENT.letter){const p=document.createElement("p");p.textContent=text;$("letterBody").append(p)}$("signature").textContent=CONTENT.signature;setScreen("letter")}
+function openLetter(){letterOpened=true;phase="letter";gameUI(false);$("letterName").textContent=pref.name;$("letterBody").replaceChildren();for(let text of CONTENT.letter){const p=document.createElement("p");p.textContent=text;$("letterBody").append(p)}$("signature").textContent=CONTENT.signature;setScreen("letter");$("letterCard").scrollTop=0;$("letterCard").focus({preventScroll:true})}
 $("closeLetter").onclick=()=>{finished=true;phase="play";setScreen(null);gameUI(true);updProgress();target=null;keys={};$("hint").textContent="Puedes quedarte aquí o volver a leer la carta."};
 document.addEventListener("keydown",e=>{if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"," ","Enter"].includes(e.key)&&phase==="play")e.preventDefault();if((e.key==="Enter"||e.key===" "||e.key.toLowerCase()==="e")&&phase==="play"&&!e.repeat){if(e.target.tagName!=="BUTTON")interact();return}if(e.key==="Escape"&&phase==="play"&&!dialog){$("menuBtn").click();return}if(phase!=="play"||dialog||finished)return;keys[e.key]=true;target=null});
 document.addEventListener("keyup",e=>{keys[e.key]=false});window.addEventListener("blur",()=>{keys={};target=null});
