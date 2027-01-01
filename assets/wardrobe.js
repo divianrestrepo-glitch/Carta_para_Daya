@@ -1,5 +1,5 @@
-/* Catálogo editable del vestidor de Daya — versión 0.13.
- * 50 peinados, 20 accesorios de cabello, 10 camisas, 16 collares, 11 partes de abajo y 10 medias.
+/* Catálogo editable del vestidor de Daya — versión 0.14.
+ * 50 peinados, 20 accesorios de cabello, 10 camisas, 16 collares, 11 partes de abajo, 10 medias y 6 pares de zapatos.
  * Cada item: {id:"id-unico",label:"Nombre",src:"assets/wardrobe/item.webp",
  * thumbnail:"assets/wardrobe/miniatura.webp", backSrc:"assets/wardrobe/pelo-trasero.webp"}
  * thumbnail y backSrc son opcionales; backSrc se usa con peinados que tienen parte trasera.
@@ -749,7 +749,44 @@ window.DAYA_WARDROBE={
     "thumbnail": "assets/wardrobe/bottom/11_jeans_campana_cadena_peluche_cafe/11_jeans_campana_cadena_peluche_cafe_icono.png"
   }
 ],
- shoes:[],
+ shoes:[
+  {
+    "id": "01_botas_crema_botones",
+    "label": "Botas de ante crema con botones",
+    "src": "assets/wardrobe/shoes/01_botas_crema_botones/01_botas_crema_botones_delante.png",
+    "thumbnail": "assets/wardrobe/shoes/01_botas_crema_botones/01_botas_crema_botones_icono.png"
+  },
+  {
+    "id": "02_bailarinas_leopardo",
+    "label": "Bailarinas de leopardo y ribete rosa",
+    "src": "assets/wardrobe/shoes/02_bailarinas_leopardo/02_bailarinas_leopardo_delante.png",
+    "thumbnail": "assets/wardrobe/shoes/02_bailarinas_leopardo/02_bailarinas_leopardo_icono.png"
+  },
+  {
+    "id": "03_botas_marrones_hebillas",
+    "label": "Botas altas marrones con hebillas",
+    "src": "assets/wardrobe/shoes/03_botas_marrones_hebillas/03_botas_marrones_hebillas_delante.png",
+    "thumbnail": "assets/wardrobe/shoes/03_botas_marrones_hebillas/03_botas_marrones_hebillas_icono.png"
+  },
+  {
+    "id": "04_botines_negros_moto",
+    "label": "Botines negros moto con cremallera",
+    "src": "assets/wardrobe/shoes/04_botines_negros_moto/04_botines_negros_moto_delante.png",
+    "thumbnail": "assets/wardrobe/shoes/04_botines_negros_moto/04_botines_negros_moto_icono.png"
+  },
+  {
+    "id": "05_merceditas_plataforma_negra",
+    "label": "Merceditas negras de plataforma y hebilla dorada",
+    "src": "assets/wardrobe/shoes/05_merceditas_plataforma_negra/05_merceditas_plataforma_negra_delante.png",
+    "thumbnail": "assets/wardrobe/shoes/05_merceditas_plataforma_negra/05_merceditas_plataforma_negra_icono.png"
+  },
+  {
+    "id": "06_merceditas_plateadas_doble_tira",
+    "label": "Merceditas plateadas de doble tira",
+    "src": "assets/wardrobe/shoes/06_merceditas_plateadas_doble_tira/06_merceditas_plateadas_doble_tira_delante.png",
+    "thumbnail": "assets/wardrobe/shoes/06_merceditas_plateadas_doble_tira/06_merceditas_plateadas_doble_tira_icono.png"
+  }
+],
  socks:[
   {
     "id": "01_encaje_marfil",
