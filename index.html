@@ -181,7 +181,7 @@ p{line-height:1.5}
     <figure class="pair-panel"><div class="pair-art"><img src="assets/daya-divian-v05.webp" alt="Daya y Divian juntas, ilustradas en estilo chibi pixel art"></div><figcaption class="pair-names"><span>Daya</span><span class="heart">♥</span><span>Divian</span></figcaption></figure>
     <div class="start-copy"><p class="overline">Antes de que termine el año</p><h1>Un mensaje<br>para ti.</h1><button id="startBtn" class="startBtn">Comenzar <span aria-hidden="true">→</span></button></div>
    </div>
-   <footer class="start-footer"><span>Versión 0.14</span><span class="hearts" aria-hidden="true">♥ ♡ ♥</span></footer>
+   <footer class="start-footer"><span>Versión 0.15</span><span class="hearts" aria-hidden="true">♥ ♡ ♥</span></footer>
   </main>
  </section>
  <section id="customize" class="screen" aria-label="Personalizar personaje">
@@ -211,7 +211,7 @@ p{line-height:1.5}
       <img data-layer="shoes" alt="" draggable="false" hidden style="z-index:25">
       <img data-layer="bottom" alt="" draggable="false" hidden style="z-index:30">
       <img data-layer="top" alt="" draggable="false" hidden style="z-index:40">
-      <img data-layer="dress" alt="" draggable="false" hidden style="z-index:45">
+      <img data-layer="bag" alt="" draggable="false" hidden style="z-index:45">
       <img data-layer="necklace" alt="" draggable="false" hidden style="z-index:50">
       <img data-layer="hair" alt="" draggable="false" hidden style="z-index:60">
       <img data-layer="hairAccessory" alt="" draggable="false" hidden style="z-index:70">
@@ -220,7 +220,7 @@ p{line-height:1.5}
     </div>
    </section>
   </div>
-  <footer class="wardrobe-footer"><div class="wardrobe-foot-left"><span class="wardrobe-version">Versión 0.14</span><button class="wardrobe-btn" id="backBtn" type="button">Volver</button></div><div class="wardrobe-foot-right"><button id="wardrobeReset" class="wardrobe-btn" type="button">Quitar todo</button><button class="wardrobe-btn go" id="playBtn" type="button">Iniciar aventura →</button></div></footer>
+  <footer class="wardrobe-footer"><div class="wardrobe-foot-left"><span class="wardrobe-version">Versión 0.15</span><button class="wardrobe-btn" id="backBtn" type="button">Volver</button></div><div class="wardrobe-foot-right"><button id="wardrobeReset" class="wardrobe-btn" type="button">Quitar todo</button><button class="wardrobe-btn go" id="playBtn" type="button">Iniciar aventura →</button></div></footer>
  </main>
  </section>
  <div id="hud"><div id="progress" class="hudBox"></div><button id="menuBtn" aria-label="Pausar juego">Ⅱ</button></div>
@@ -237,7 +237,7 @@ p{line-height:1.5}
  </article></section>
  <section id="pause" class="screen"><div class="card"><h2>Un momentito</h2><p class="help">Camina con las flechas, WASD o los controles táctiles. Acércate a los carteles para leerlos. Sigue el sendero.</p><button id="resumeBtn" class="primary">Continuar</button><br><button class="secondary" id="resetBtn">Volver al inicio</button></div></section>
 </div>
-<script src="assets/wardrobe.js?v=0.14"></script>
+<script src="assets/wardrobe.js?v=0.15"></script>
 <script>
 "use strict";
 // ===== TEXTOS PROVISIONALES: sustituir aquí antes de compartir el juego =====
@@ -468,23 +468,36 @@ const wardrobeCategories=[
  {key:"bottom",label:"Parte de abajo",none:"Sin parte de abajo",icon:["..######..","..######..","..######..","..##..##..","..##..##..","..##..##..","..##..##..","..##..##..","..##..##..",".........."]},
  {key:"shoes",label:"Zapatos",none:"Sin zapatos",icon:["..........","..........","..##......","..##......","..##..##..","..##..##..",".###..###.","#####.####","#####.####",".........."]},
  {key:"socks",label:"Medias",none:"Sin medias",icon:["..##..##..","..##..##..","..##..##..","..##..##..","..##..##..","..##..##..",".###..###.","####..####","..........",".........."]},
- {key:"dress",label:"Vestidos",none:"Sin vestido",icon:["...#..#...","...####...","...####...","....##....","...####...","..######..","..######..",".########.","##########",".........."]}
+ {key:"bag",label:"Bolsas",none:"Sin bolsa",icon:["..........","...####...","..##..##..","..#....#..",".########.",".########.",".###..###.",".########.","..######..",".........."]}
 ];
 const catalog=window.DAYA_WARDROBE||{};
 const wardrobeSelection=Object.fromEntries(wardrobeCategories.map(c=>[c.key,null]));
 let activeWardrobeCategory="hair";
 let accessorySide="original";
+const WARDROBE_STORAGE_KEY="carta-para-daya:wardrobe";
 function itemsFor(key){return Array.isArray(catalog[key])?catalog[key]:[]}
 function selectedItem(key){return itemsFor(key).find(item=>item.id===wardrobeSelection[key])||null}
+// Guardar únicamente identificadores y opciones válidas; el vestidor funciona aun si la memoria local está bloqueada.
+function saveWardrobe(){
+ try{localStorage.setItem(WARDROBE_STORAGE_KEY,JSON.stringify({selection:{...wardrobeSelection},accessorySide,name:$("name").value.slice(0,20)}))}catch(_){}
+}
+function restoreWardrobe(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(WARDROBE_STORAGE_KEY)||"null");
+  if(!saved||typeof saved!=="object")return;
+  for(const c of wardrobeCategories){const id=saved.selection?.[c.key];if(typeof id==="string"&&itemsFor(c.key).some(item=>item.id===id))wardrobeSelection[c.key]=id}
+  if(selectedItem("hairAccessory")?.oppositeSrc&&["original","opposite","both"].includes(saved.accessorySide))accessorySide=saved.accessorySide;
+  if(typeof saved.name==="string")$("name").value=saved.name.slice(0,20)
+ }catch(_){}
+}
 function paintWardrobeIcon(canvas,pattern){const g=canvas.getContext("2d");g.clearRect(0,0,canvas.width,canvas.height);for(let y=0;y<pattern.length;y++)for(let x=0;x<pattern[y].length;x++)if(pattern[y][x]==="#"){g.fillStyle="#7b55a2";g.fillRect(x+1,y+1,1,1)}}
 function setWardrobeItem(key,id){
  if(!wardrobeCategories.some(c=>c.key===key))return;
  if(id!==null&&!itemsFor(key).some(x=>x.id===id))return;
  if(key==="hairAccessory"&&wardrobeSelection[key]!==id)accessorySide="original";
  wardrobeSelection[key]=id;
- // Exclusión mutua de vestido y prendas separadas.
- if(id!==null&&key==="dress"){wardrobeSelection.top=null;wardrobeSelection.bottom=null}
- if(id!==null&&(key==="top"||key==="bottom"))wardrobeSelection.dress=null;
+ // Las bolsas son independientes de las camisas y partes inferiores.
+ saveWardrobe();
  renderWardrobe();
 }
 function refreshPreview(){
@@ -533,14 +546,16 @@ function renderWardrobe(resetScroll=false){
  $("wardrobeEmpty").textContent="Todavía no hay opciones añadidas a esta categoría.";
  refreshPreview();
 }
-for(const button of $("accessorySide").querySelectorAll("[data-side]"))button.onclick=()=>{accessorySide=button.dataset.side;renderWardrobe()};
-$("wardrobeReset").onclick=()=>{for(const c of wardrobeCategories)wardrobeSelection[c.key]=null;accessorySide="original";renderWardrobe()};
+for(const button of $("accessorySide").querySelectorAll("[data-side]"))button.onclick=()=>{accessorySide=button.dataset.side;saveWardrobe();renderWardrobe()};
+$("wardrobeReset").onclick=()=>{for(const c of wardrobeCategories)wardrobeSelection[c.key]=null;accessorySide="original";saveWardrobe();renderWardrobe()};
 function applyWardrobeToGame(){
  pref.wardrobe={...wardrobeSelection,hairAccessorySide:accessorySide};
  // Los sprites del paseo siguen siendo los anteriores durante el desarrollo del catálogo.
  // Cada prenda puede incluir opcionalmente game:{hair,skin,clothes,hairStyle} para adaptar su apariencia.
  for(const c of wardrobeCategories){const props=selectedItem(c.key)?.game;if(props)for(const key of ["hair","skin","clothes","hairStyle"])if(typeof props[key]==="string")pref[key]=props[key]}
 }
+restoreWardrobe();
+$("name").addEventListener("input",saveWardrobe);
 renderWardrobe();
 
 function setScreen(id){for(let s of document.querySelectorAll(".screen"))s.classList.toggle("on",s.id===id);$("app").scrollTop=0;$("app").scrollLeft=0}

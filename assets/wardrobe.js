@@ -1,10 +1,10 @@
-/* Catálogo editable del vestidor de Daya — versión 0.14.
- * 50 peinados, 20 accesorios de cabello, 10 camisas, 16 collares, 11 partes de abajo, 10 medias y 6 pares de zapatos.
+/* Catálogo editable del vestidor de Daya — versión 0.15.
+ * 50 peinados, 20 accesorios de cabello, 10 camisas, 16 collares, 11 partes de abajo, 10 medias, 6 pares de zapatos y 7 bolsas.
  * Cada item: {id:"id-unico",label:"Nombre",src:"assets/wardrobe/item.webp",
  * thumbnail:"assets/wardrobe/miniatura.webp", backSrc:"assets/wardrobe/pelo-trasero.webp"}
  * thumbnail y backSrc son opcionales; backSrc se usa con peinados que tienen parte trasera.
  * Las capas transparentes deben medir 832×1248 y coincidir con las coordenadas de avatar-base.webp.
- * Los vestidos excluyen automáticamente camisa y parte inferior, y viceversa.
+ * Las bolsas se combinan con todas las prendas.
  */
 window.DAYA_WARDROBE={
  hair:[
@@ -849,5 +849,48 @@ window.DAYA_WARDROBE={
     "thumbnail": "assets/wardrobe/socks/10_turquesa_espirales/10_turquesa_espirales_icono.png"
   }
 ],
- dress:[]
+ bag:[
+  {
+    "id": "01_bolso_lunares_volantes",
+    "label": "Bolso de lunares con volantes y lazo",
+    "src": "assets/wardrobe/bag/01_bolso_lunares_volantes/01_bolso_lunares_volantes_delante.png",
+    "thumbnail": "assets/wardrobe/bag/01_bolso_lunares_volantes/01_bolso_lunares_volantes_icono.png"
+  },
+  {
+    "id": "02_ita_rosa_peluches",
+    "label": "Ita bag rosa de peluches",
+    "src": "assets/wardrobe/bag/02_ita_rosa_peluches/02_ita_rosa_peluches_delante.png",
+    "thumbnail": "assets/wardrobe/bag/02_ita_rosa_peluches/02_ita_rosa_peluches_icono.png"
+  },
+  {
+    "id": "03_bolso_piano_marron",
+    "label": "Bolso piano marrón bordado",
+    "src": "assets/wardrobe/bag/03_bolso_piano_marron/03_bolso_piano_marron_delante.png",
+    "thumbnail": "assets/wardrobe/bag/03_bolso_piano_marron/03_bolso_piano_marron_icono.png"
+  },
+  {
+    "id": "04_bolso_piano_negro",
+    "label": "Bolso piano negro con lazo y clave de sol",
+    "src": "assets/wardrobe/bag/04_bolso_piano_negro/04_bolso_piano_negro_delante.png",
+    "thumbnail": "assets/wardrobe/bag/04_bolso_piano_negro/04_bolso_piano_negro_icono.png"
+  },
+  {
+    "id": "05_ita_blanco_estrellas",
+    "label": "Ita bag blanco de estrellas",
+    "src": "assets/wardrobe/bag/05_ita_blanco_estrellas/05_ita_blanco_estrellas_delante.png",
+    "thumbnail": "assets/wardrobe/bag/05_ita_blanco_estrellas/05_ita_blanco_estrellas_icono.png"
+  },
+  {
+    "id": "06_bolso_rosa_mariposa",
+    "label": "Bolso rosa con bordado de mariposa",
+    "src": "assets/wardrobe/bag/06_bolso_rosa_mariposa/06_bolso_rosa_mariposa_delante.png",
+    "thumbnail": "assets/wardrobe/bag/06_bolso_rosa_mariposa/06_bolso_rosa_mariposa_icono.png"
+  },
+  {
+    "id": "07_tote_manzana_roja",
+    "label": "Tote rojo con manzana",
+    "src": "assets/wardrobe/bag/07_tote_manzana_roja/07_tote_manzana_roja_delante.png",
+    "thumbnail": "assets/wardrobe/bag/07_tote_manzana_roja/07_tote_manzana_roja_icono.png"
+  }
+]
 };
