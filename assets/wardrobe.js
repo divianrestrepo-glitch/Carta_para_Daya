@@ -1,4 +1,4 @@
-/* Catálogo editable del vestidor de Daya — versión 0.15.
+/* Catálogo editable del vestidor de Daya — versión 0.16.
  * 50 peinados, 20 accesorios de cabello, 10 camisas, 16 collares, 11 partes de abajo, 10 medias, 6 pares de zapatos y 7 bolsas.
  * Cada item: {id:"id-unico",label:"Nombre",src:"assets/wardrobe/item.webp",
  * thumbnail:"assets/wardrobe/miniatura.webp", backSrc:"assets/wardrobe/pelo-trasero.webp"}
@@ -877,13 +877,13 @@ window.DAYA_WARDROBE={
   {
     "id": "05_ita_blanco_estrellas",
     "label": "Ita bag blanco de estrellas",
-    "src": "assets/wardrobe/bag/05_ita_blanco_estrellas/05_ita_blanco_estrellas_delante.png",
+    "src": "assets/wardrobe/bag/05_ita_blanco_estrellas/05_ita_blanco_estrellas_delante.png?v=0.16",
     "thumbnail": "assets/wardrobe/bag/05_ita_blanco_estrellas/05_ita_blanco_estrellas_icono.png"
   },
   {
     "id": "06_bolso_rosa_mariposa",
     "label": "Bolso rosa con bordado de mariposa",
-    "src": "assets/wardrobe/bag/06_bolso_rosa_mariposa/06_bolso_rosa_mariposa_delante.png",
+    "src": "assets/wardrobe/bag/06_bolso_rosa_mariposa/06_bolso_rosa_mariposa_delante.png?v=0.16",
     "thumbnail": "assets/wardrobe/bag/06_bolso_rosa_mariposa/06_bolso_rosa_mariposa_icono.png"
   },
   {
