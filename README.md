@@ -1,6 +1,6 @@
 # Un mensaje para ti
 
-Minijuego web original de fin de año. Versión 0.23.
+Minijuego web original de fin de año. Versión 0.24.
 
 ## Probar
 El juego está en `index.html`. No necesita instalar dependencias ni ejecutar un servidor: descarga el repositorio completo y abre el archivo en el navegador. La ilustración de portada está en assets/daya-divian-v05.webp.
