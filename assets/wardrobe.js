@@ -1,5 +1,5 @@
-/* Catálogo editable del vestidor de Daya — versión 0.11.
- * 50 peinados, 20 accesorios de cabello, 10 camisas y 16 collares suministrados por Divian.
+/* Catálogo editable del vestidor de Daya — versión 0.12.
+ * 50 peinados, 20 accesorios de cabello, 10 camisas, 16 collares y 11 partes de abajo suministrados por Divian.
  * Cada item: {id:"id-unico",label:"Nombre",src:"assets/wardrobe/item.webp",
  * thumbnail:"assets/wardrobe/miniatura.webp", backSrc:"assets/wardrobe/pelo-trasero.webp"}
  * thumbnail y backSrc son opcionales; backSrc se usa con peinados que tienen parte trasera.
@@ -681,7 +681,74 @@ window.DAYA_WARDROBE={
     "thumbnail": "assets/wardrobe/top/10_blusa_cruzada_rosa_lazo_cintura/10_blusa_cruzada_rosa_lazo_cintura_icono.png"
   }
 ],
- bottom:[],
+ bottom:[
+  {
+    "id": "01_minifalda_gris_pretina_doblada",
+    "label": "Minifalda Gris con Pretina Doblada",
+    "src": "assets/wardrobe/bottom/01_minifalda_gris_pretina_doblada/01_minifalda_gris_pretina_doblada_delante.png",
+    "thumbnail": "assets/wardrobe/bottom/01_minifalda_gris_pretina_doblada/01_minifalda_gris_pretina_doblada_icono.png"
+  },
+  {
+    "id": "02_minifalda_volantes_lazos_negra",
+    "label": "Minifalda de Volantes y Lazos Negra",
+    "src": "assets/wardrobe/bottom/02_minifalda_volantes_lazos_negra/02_minifalda_volantes_lazos_negra_delante.png",
+    "thumbnail": "assets/wardrobe/bottom/02_minifalda_volantes_lazos_negra/02_minifalda_volantes_lazos_negra_icono.png"
+  },
+  {
+    "id": "03_minifalda_volantes_lazos_blanca",
+    "label": "Minifalda de Volantes y Lazos Blanca",
+    "src": "assets/wardrobe/bottom/03_minifalda_volantes_lazos_blanca/03_minifalda_volantes_lazos_blanca_delante.png",
+    "thumbnail": "assets/wardrobe/bottom/03_minifalda_volantes_lazos_blanca/03_minifalda_volantes_lazos_blanca_icono.png"
+  },
+  {
+    "id": "04_minifalda_volantes_denim_lazos_rosa",
+    "label": "Minifalda Volantes Denim con Lazos Rosas",
+    "src": "assets/wardrobe/bottom/04_minifalda_volantes_denim_lazos_rosa/04_minifalda_volantes_denim_lazos_rosa_delante.png",
+    "thumbnail": "assets/wardrobe/bottom/04_minifalda_volantes_denim_lazos_rosa/04_minifalda_volantes_denim_lazos_rosa_icono.png"
+  },
+  {
+    "id": "05_minifalda_punk_denim_encaje_negro",
+    "label": "Minifalda Punk Denim Carbón con Encaje Negro",
+    "src": "assets/wardrobe/bottom/05_minifalda_punk_denim_encaje_negro/05_minifalda_punk_denim_encaje_negro_delante.png",
+    "thumbnail": "assets/wardrobe/bottom/05_minifalda_punk_denim_encaje_negro/05_minifalda_punk_denim_encaje_negro_icono.png"
+  },
+  {
+    "id": "06_minifalda_negra_peluche_leopardo",
+    "label": "Minifalda Negra con Cinturón y Peluche Leopardo",
+    "src": "assets/wardrobe/bottom/06_minifalda_negra_peluche_leopardo/06_minifalda_negra_peluche_leopardo_delante.png",
+    "thumbnail": "assets/wardrobe/bottom/06_minifalda_negra_peluche_leopardo/06_minifalda_negra_peluche_leopardo_icono.png"
+  },
+  {
+    "id": "07_minifalda_denim_encaje_monos_rosa",
+    "label": "Minifalda Denim con Encaje y Moños Rosas",
+    "src": "assets/wardrobe/bottom/07_minifalda_denim_encaje_monos_rosa/07_minifalda_denim_encaje_monos_rosa_delante.png",
+    "thumbnail": "assets/wardrobe/bottom/07_minifalda_denim_encaje_monos_rosa/07_minifalda_denim_encaje_monos_rosa_icono.png"
+  },
+  {
+    "id": "08_jeans_campana_punk_negros_correas",
+    "label": "Jeans Campana Punk Negros con Correas",
+    "src": "assets/wardrobe/bottom/08_jeans_campana_punk_negros_correas/08_jeans_campana_punk_negros_correas_delante.png",
+    "thumbnail": "assets/wardrobe/bottom/08_jeans_campana_punk_negros_correas/08_jeans_campana_punk_negros_correas_icono.png"
+  },
+  {
+    "id": "09_jeans_campana_mariposas_rosas",
+    "label": "Jeans Campana Vintage con Mariposas Rosas",
+    "src": "assets/wardrobe/bottom/09_jeans_campana_mariposas_rosas/09_jeans_campana_mariposas_rosas_delante.png",
+    "thumbnail": "assets/wardrobe/bottom/09_jeans_campana_mariposas_rosas/09_jeans_campana_mariposas_rosas_icono.png"
+  },
+  {
+    "id": "10_jeans_campana_azul_estrellas_blancas",
+    "label": "Jeans Campana Azul con Estrellas Blancas",
+    "src": "assets/wardrobe/bottom/10_jeans_campana_azul_estrellas_blancas/10_jeans_campana_azul_estrellas_blancas_delante.png",
+    "thumbnail": "assets/wardrobe/bottom/10_jeans_campana_azul_estrellas_blancas/10_jeans_campana_azul_estrellas_blancas_icono.png"
+  },
+  {
+    "id": "11_jeans_campana_cadena_peluche_cafe",
+    "label": "Jeans Campana con Cadena Dorada y Peluche Café",
+    "src": "assets/wardrobe/bottom/11_jeans_campana_cadena_peluche_cafe/11_jeans_campana_cadena_peluche_cafe_delante.png",
+    "thumbnail": "assets/wardrobe/bottom/11_jeans_campana_cadena_peluche_cafe/11_jeans_campana_cadena_peluche_cafe_icono.png"
+  }
+],
  shoes:[],
  socks:[],
  dress:[]
