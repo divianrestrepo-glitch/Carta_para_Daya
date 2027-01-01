@@ -290,6 +290,56 @@ p{line-height:1.5}
  #dialog.vn-dialog #next{min-height:36px;padding:8px 12px}
 }
 @media(prefers-reduced-motion:no-preference){#dialog.vn-dialog.on .vn-portrait{animation:vn-appear .24s ease-out both}@keyframes vn-appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}}
+
+/* Final letter: the same lavender-and-pink pixel window as the chat and trail signs. */
+#letter{background:linear-gradient(140deg,#34264d9c,#241c3fc2);padding:18px;touch-action:pan-y}
+#letter.on{display:flex}
+#letter .letter-card{display:flex;flex-direction:column;position:relative;width:min(100%,680px);max-width:680px;max-height:calc(100dvh - 36px);overflow:hidden;touch-action:pan-y;overscroll-behavior:contain;border:4px solid #72588f;outline:3px solid #fff4ff;border-radius:0;background:#e9d8f5;box-shadow:7px 8px #a68fc8a0,0 18px 55px #291b4055;padding:10px 13px 13px;gap:10px;font-family:ui-monospace,Consolas,"Courier New",monospace;color:#523e64}
+#letter .letter-stickers{display:flex;justify-content:space-around;align-items:center;gap:5px;height:37px;padding:0 10px;flex:none;pointer-events:none}
+#letter .letter-stickers .intro-sticker{font-size:2.5px}
+#letter .letter-stickers .star,#letter .letter-stickers .violet{font-size:2.15px}
+#letter .letter-titlebar{display:flex;gap:10px;align-items:center;padding:7px 12px;min-height:45px;flex:none;background:#a9bfeb;border:3px solid #46597d;box-shadow:inset 3px 3px #e3ebff,inset -3px -3px #819acb}
+#letter .letter-titlebar .intro-sticker{font-size:1.4px;filter:none}
+#letter .letter-titlebar strong{font-family:"Daya Pixel",ui-monospace,monospace;font-size:clamp(17px,3.6vw,24px);font-weight:normal;color:#33486d;flex:1;line-height:1.15}
+#letter .letter-title-heart{font-size:21px;color:#fff5fc;text-shadow:2px 2px #7f77af}
+#letter .letter-panel{display:flex;flex-direction:column;min-height:0;flex:1;overflow:hidden;border:3px solid #9d85b7;box-shadow:3px 3px #bba5d2;background:#fff5fc}
+#letter .letter-scroll{overflow-y:auto;min-height:0;flex:1;touch-action:pan-y;overscroll-behavior:contain;scrollbar-color:#b394c8 #f5e1f3;scrollbar-width:thin;padding:clamp(16px,4vw,30px) clamp(15px,4vw,33px);background:linear-gradient(135deg,#fffbfe,#faecfa)}
+#letter .letter-scroll:focus-visible{outline:2px solid #b98ac0;outline-offset:-3px}
+#letter .letter-date{display:flex;align-items:center;gap:6px;font-size:11px;color:#84648d;line-height:1.4;margin:0 0 10px}
+#letter .letter-date::before{content:"";width:7px;height:7px;background:#e7a6c8;border:1px solid #c183ab}
+#letter h2{font-family:"Daya Pixel",ui-monospace,monospace;color:#63476d;font-weight:normal;font-size:clamp(20px,4vw,28px);letter-spacing:0;line-height:1.3;margin:0 0 18px;padding-bottom:13px;border-bottom:2px dashed #d3b9df}
+#letter #letterBody p{font-size:clamp(14px,2vw,16px);line-height:1.7;white-space:pre-wrap;color:#523e64;margin:0 0 17px}
+#letter #letterBody p:last-child{font-weight:700;color:#845080}
+#letter .signature{font-family:ui-monospace,Consolas,"Courier New",monospace;font-size:15px;line-height:1.5;white-space:pre-wrap;color:#935987;margin:20px 0 0;text-align:right;font-style:normal}
+#letter .letter-actions{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;background:#ede5f7;border-top:3px solid #bfa7cd}
+#letter .letter-scroll-hint{color:#80658e;font-size:11px;line-height:1.35}
+#letter #closeLetter,#readAgainBtn{display:inline-flex;align-items:center;justify-content:center;text-align:center;border:2px solid #6a6396;border-radius:0;background:#b4c7ec;color:#3c4067;box-shadow:inset 2px 2px #e8efff,3px 3px #a38dbf;padding:10px 13px;min-height:40px;font:700 13px ui-monospace,Consolas,monospace;line-height:1.25;touch-action:manipulation;margin:0}
+#letter #closeLetter:hover,#readAgainBtn:hover{background:#cad9f4}
+#letter #closeLetter:active,#readAgainBtn:active{transform:translate(2px,2px);box-shadow:inset 2px 2px #e8efff,1px 1px #a38dbf}
+.hud-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;pointer-events:none}
+#readAgainBtn{display:none;pointer-events:auto;white-space:nowrap}
+#hud.final-hud #readAgainBtn:not([hidden]){display:inline-flex}
+#hud.final-hud .hudBox,#hud.final-hud #menuBtn{background:#333052;color:#fae9f8;border:2px solid #ae91ca;border-radius:0;box-shadow:3px 3px #201a3d85}
+#hud.final-hud #readAgainBtn{background:#efc5e6;border-color:#8d70ad;color:#593d72;box-shadow:inset 2px 2px #fff1f9,3px 3px #251b4bb0}
+#hud.final-hud #readAgainBtn:hover{background:#fce1f3}
+@media(max-width:520px){
+ #letter{padding:12px}
+ #letter .letter-card{max-height:calc(100dvh - 24px);padding:7px 8px 9px;gap:8px;border-width:3px;outline-width:2px;box-shadow:4px 5px #a68fc8a0}
+ #letter .letter-stickers{height:29px;padding:0 3px}
+ #letter .letter-stickers .intro-sticker{font-size:1.95px}
+ #letter .letter-stickers .star,#letter .letter-stickers .violet{font-size:1.7px}
+ #letter .letter-titlebar{min-height:39px;padding:5px 8px}
+ #letter .letter-scroll{padding:15px 13px 19px}
+ #letter #letterBody p{font-size:14px;line-height:1.65;margin-bottom:15px}
+ #letter .letter-actions{padding:8px;gap:5px}
+ #letter .letter-scroll-hint{font-size:10px;max-width:92px}
+ #letter #closeLetter,#readAgainBtn{font-size:11px;min-height:37px;padding:9px 8px}
+ #hud.final-hud{padding:max(8px,env(safe-area-inset-top)) 8px 8px;gap:6px}
+ #hud.final-hud .hud-actions{gap:7px}
+ #hud.final-hud #menuBtn{padding:8px 7px}
+ #hud.final-hud .hudBox{padding:6px 7px;font-size:10px}
+}
+@media(max-height:460px){#letter{padding:9px}#letter .letter-card{max-height:calc(100dvh - 18px);gap:6px;padding:7px 9px 9px}#letter .letter-stickers{display:none}#letter .letter-titlebar{min-height:35px;padding:4px 9px}#letter .letter-scroll{padding:12px 15px}#letter .letter-actions{padding:6px 9px}}
 </style>
 </head>
 <body>
@@ -302,7 +352,7 @@ p{line-height:1.5}
     <figure class="pair-panel"><div class="pair-art"><img src="assets/daya-divian-v05.webp" alt="Daya y Divian juntas, ilustradas en estilo chibi pixel art"></div><figcaption class="pair-names"><span>Daya</span><span class="heart">♥</span><span>Divian</span></figcaption></figure>
     <div class="start-copy"><p class="overline">Antes de que termine el año</p><h1>Un mensaje<br>para ti.</h1><button id="startBtn" class="startBtn">Comenzar <span aria-hidden="true">→</span></button></div>
    </div>
-   <footer class="start-footer"><span>Versión 0.25</span><span class="hearts" aria-hidden="true">♥ ♡ ♥</span></footer>
+   <footer class="start-footer"><span>Versión 0.26</span><span class="hearts" aria-hidden="true">♥ ♡ ♥</span></footer>
   </main>
  </section>
  <section id="customize" class="screen" aria-label="Personalizar personaje">
@@ -341,7 +391,7 @@ p{line-height:1.5}
     </div>
    </section>
   </div>
-  <footer class="wardrobe-footer"><div class="wardrobe-foot-left"><span class="wardrobe-version">Versión 0.25</span><button class="wardrobe-btn" id="backBtn" type="button">Volver</button></div><div class="wardrobe-foot-right"><button id="wardrobeReset" class="wardrobe-btn" type="button">Quitar todo</button><button class="wardrobe-btn go" id="playBtn" type="button">Iniciar aventura →</button></div></footer>
+  <footer class="wardrobe-footer"><div class="wardrobe-foot-left"><span class="wardrobe-version">Versión 0.26</span><button class="wardrobe-btn" id="backBtn" type="button">Volver</button></div><div class="wardrobe-foot-right"><button id="wardrobeReset" class="wardrobe-btn" type="button">Quitar todo</button><button class="wardrobe-btn go" id="playBtn" type="button">Iniciar aventura →</button></div></footer>
  </main>
  </section>
 
@@ -359,7 +409,7 @@ p{line-height:1.5}
    <div class="intro-stickers bottom" aria-hidden="true"><span class="intro-sticker berry" aria-hidden="true"></span><span class="intro-sticker violet" aria-hidden="true"></span><span class="intro-sticker envelope" aria-hidden="true"></span><span class="intro-sticker star" aria-hidden="true"></span><span class="intro-sticker flower" aria-hidden="true"></span></div>
   </div>
  </section>
- <div id="hud"><div id="progress" class="hudBox"></div><button id="menuBtn" aria-label="Pausar juego">Ⅱ</button></div>
+ <div id="hud"><div id="progress" class="hudBox"></div><div class="hud-actions"><button id="readAgainBtn" type="button" hidden>♡ Volver a leer la carta</button><button id="menuBtn" aria-label="Pausar juego">Ⅱ</button></div></div>
  <div id="hint"></div>
  <div id="touch" aria-label="Controles táctiles"><div class="dpad">
   <div></div><button class="ctrl" data-key="ArrowUp" aria-label="Arriba">↑</button><div></div>
@@ -376,10 +426,18 @@ p{line-height:1.5}
    <div class="foot"><button id="next" type="button">Continuar ▸</button></div>
   </div>
  </div>
- <section id="letter" class="screen" aria-label="Carta final"><article class="letter-card" id="letterCard" tabindex="0" aria-label="Carta de fin de año">
-  <div class="pixel eyebrow">31 de diciembre · 2026</div><h2>Para <span id="letterName">Daya</span> ♡</h2><div id="letterBody"></div><p id="signature" class="signature"></p>
-  <button id="closeLetter" class="primary">Volver al picnic ♡</button>
- </article></section>
+ <section id="letter" class="screen" aria-labelledby="letterTitle">
+ <article class="letter-card" aria-label="Carta de fin de año">
+  <div class="letter-stickers" aria-hidden="true"><span class="intro-sticker moon"></span><span class="intro-sticker heart"></span><span class="intro-sticker star"></span><span class="intro-sticker bow"></span><span class="intro-sticker flower"></span></div>
+  <header class="letter-titlebar"><span class="intro-sticker envelope" aria-hidden="true"></span><strong id="letterTitle">carta.exe</strong><span class="letter-title-heart" aria-hidden="true">♡</span></header>
+  <div class="letter-panel">
+   <div class="letter-scroll" id="letterCard" tabindex="0" aria-label="Texto completo de la carta">
+    <div class="letter-date">31 de diciembre · 2026</div><h2>Para <span id="letterName">Daya</span> ♡</h2><div id="letterBody"></div><p id="signature" class="signature"></p>
+   </div>
+   <footer class="letter-actions"><span class="letter-scroll-hint">↓ Desliza para leer</span><button id="closeLetter" type="button">Volver al picnic ♡</button></footer>
+  </div>
+ </article>
+ </section>
  <section id="pause" class="screen"><div class="card"><h2>Un momentito</h2><p class="help">Camina con las flechas, WASD o los controles táctiles. Acércate a los carteles para leerlos. Sigue el sendero.</p><button id="resumeBtn" class="primary">Continuar</button><br><button class="secondary" id="resetBtn">Volver al inicio</button></div></section>
 </div>
 <script src="assets/wardrobe.js?v=0.17"></script>
@@ -684,7 +742,84 @@ function drawSign(g,s){
  if(read.has(s.i)){rect(g,x+8,y-23,4,4,"#78975f");rect(g,x+9,y-21,2,2,"#e1f1bd")}
  else{let b=Math.floor(Math.sin(time*2+s.i)*2);rect(g,x-1,y-34+b,3,3,"#fff0b2");rect(g,x-3,y-33+b,7,1,"#fff0b2")}
 }
+
+// ===== FINAL NOCTURNO =====
+// A separate, cached ending frame: the walking map and its collisions are untouched.
+const fireflyRng=rng(88931);
+const nightFireflies=Array.from({length:84},(_,i)=>({u:fireflyRng(),v:fireflyRng(),p:fireflyRng()*Math.PI*2,s:.45+fireflyRng()*.9,phase:fireflyRng()*6,warm:i%8!==0,near:i<40}));
+const nightCanvas=document.createElement("canvas"),nightG=nightCanvas.getContext("2d");
+let nightKey="",nightOutfit=null,nightLayout=null;
+function drawNightSky(g,w,h){
+ // Deep navy through violet to a mauve horizon, painted in discrete pixel bands.
+ const bands=["#14182f","#191e3b","#202342","#282847","#302c50","#392f57","#48355f","#573b65","#69466c","#81516e"];
+ for(let i=0;i<bands.length;i++){const ya=Math.floor(i*h/bands.length),yb=Math.ceil((i+1)*h/bands.length);rect(g,0,ya,w,yb-ya,bands[i])}
+ const r=rng(73557),num=Math.floor(w*h/270);
+ for(let i=0;i<num;i++){const x=Math.round(r()*w),y=Math.round(r()*h*.79),a=.36+r()*.48,s=r()>.92?2:1;g.globalAlpha=a;rect(g,x,y,s,s,i%7?"#fff0f9":"#d5d3ff");if(i%19===0){rect(g,x-1,y,4,1,"#f9d7e8");rect(g,x,y-1,1,4,"#f9d7e8")}}
+ g.globalAlpha=1;
+ // Quiet lavender and rose clouds, behind the dark distant hills.
+ const cloud=(x,y,z)=>{rect(g,x-12*z,y+3*z,24*z,3*z,"#8b7499");rect(g,x-9*z,y,18*z,4*z,"#ac91ae");rect(g,x-4*z,y-3*z,9*z,4*z,"#c0a3bb");rect(g,x-7*z,y+3*z,14*z,2*z,"#bd8eab")};
+ cloud(w*.14,h*.45,.76);cloud(w*.77,h*.25,.83);if(w>415)cloud(w*.89,h*.54,1.04);
+ const mx=Math.round(w*.44),my=Math.max(11,Math.round(h*.32)),ms=h<68?1:2;
+ // A golden pixel crescent, not a blurred full moon.
+ const moon=["....####.","...###...","..###....",".###.....",".###.....",".###.....","..###....","...#####.","....####."];
+ g.save();const aura=g.createRadialGradient(mx,my,1,mx,my,16*ms);aura.addColorStop(0,"#f9b97639");aura.addColorStop(1,"#f9b97600");g.fillStyle=aura;g.fillRect(mx-18*ms,my-18*ms,36*ms,36*ms);
+ for(let y=0;y<moon.length;y++)for(let x=0;x<moon[y].length;x++)if(moon[y][x]==="#")rect(g,mx+(x-4)*ms,my+(y-4)*ms,ms,ms,y<2?"#fff5b8":"#ffda82");g.restore();
+ // Stepped, layered silhouettes give the final upper frame a distant horizon.
+ const ridge=(color,base,amp,seed)=>{const q=rng(seed),peaks=Array.from({length:12},()=>q());for(let x=0;x<w;x+=3){const u=x/w*(peaks.length-1),j=Math.floor(u),f=u-j,a=peaks[j]*(1-f)+(peaks[Math.min(j+1,peaks.length-1)]||0)*f;const y=Math.round((base-a*amp)/3)*3;rect(g,x,y,3,h-y+13,color)}};
+ ridge("#5b557d",h*.96,h*.22,18);ridge("#3d4165",h*1.03,h*.34,93);ridge("#292f50",h*1.06,h*.20,21);
+}
+function makeNightFrame(){
+ const skyH=Math.round(Math.min(132,VH*.23));
+ const scale=Math.max(VW/W,Math.min(1.13,(VH-skyH-12)/315));
+ const worldX=Math.round(clamp(VW/2-picnic.x*scale,VW-W*scale,0));
+ const lift=Math.max(0,Math.round(skyH+312*scale+10-VH));
+ const worldY=skyH-9-lift;
+ const px=worldX+picnic.x*scale,py=worldY+picnic.y*scale;
+ nightCanvas.width=VW;nightCanvas.height=VH;
+ const g=nightG;g.imageSmoothingEnabled=false;
+ drawNightSky(g,VW,skyH+10);
+ // Keep the existing flower field, cherry trees, food and both actual avatars.
+ // A small stepped horizon hides the flat edge of the overhead ground texture.
+ const edge=x=>skyH-4+Math.round((Math.sin(x*.051)+Math.cos(x*.023))*2);
+ g.save();g.beginPath();g.moveTo(0,edge(0));for(let x=0;x<VW;x+=4){g.lineTo(x,edge(x));g.lineTo(Math.min(x+4,VW),edge(x))}g.lineTo(VW,VH);g.lineTo(0,VH);g.closePath();g.clip();
+ g.fillStyle="#192843";g.fillRect(0,0,VW,VH);
+ g.save();g.translate(worldX,worldY);g.scale(scale,scale);g.drawImage(ground,0,0);drawPicnic(g);g.restore();
+ // Moonlit blue-violet grading, darker at the edges and warm enough around the blanket to read faces.
+ const light=g.createRadialGradient(px,py,12,px,py,Math.max(125,Math.min(VW*.49,VH*.63)));
+ light.addColorStop(0,"#b8a4b8");light.addColorStop(.22,"#9897b9");light.addColorStop(.56,"#637095");light.addColorStop(1,"#343e69");
+ g.globalCompositeOperation="multiply";g.fillStyle=light;g.fillRect(0,0,VW,VH);
+ g.globalCompositeOperation="source-over";
+ const tint=g.createRadialGradient(px,py,16,px,py,Math.max(140,VW*.65));
+ tint.addColorStop(0,"#b893a20c");tint.addColorStop(.55,"#211c4f26");tint.addColorStop(1,"#15183158");g.fillStyle=tint;g.fillRect(0,0,VW,VH);
+ g.restore();
+ nightLayout={skyH,px,py,scale};
+}
+const fireflyGlow=document.createElement("canvas");fireflyGlow.width=23;fireflyGlow.height=23;
+const fireflyG=fireflyGlow.getContext("2d");
+const glow=fireflyG.createRadialGradient(11.5,11.5,0,11.5,11.5,11);
+glow.addColorStop(0,"#fff7adcf");glow.addColorStop(.22,"#ecd67489");glow.addColorStop(.55,"#dfc46236");glow.addColorStop(1,"#e3cb6500");fireflyG.fillStyle=glow;fireflyG.fillRect(0,0,23,23);
+function drawNightEnding(t){
+ const key=[VW,VH,picnicSetupSprite.complete&&picnicSetupSprite.naturalWidth,divianPicnicSprite.complete&&divianPicnicSprite.naturalWidth].join(":");
+ if(nightKey!==key||nightOutfit!==dayaFrames||!nightLayout){makeNightFrame();nightKey=key;nightOutfit=dayaFrames}
+ ctx.clearRect(0,0,VW,VH);ctx.drawImage(nightCanvas,0,0);ctx.save();
+ const {skyH,px,py,scale}=nightLayout;
+ for(const f of nightFireflies){
+  const x=f.near?px+(f.u-.5)*Math.min(VW*.87,275)+Math.sin(t*.65*f.s+f.p)*9:f.u*VW+Math.sin(t*.42+f.p)*11;
+  const y=f.near?py+(f.v-.55)*Math.min((VH-skyH)*.72,145)+Math.cos(t*.72*f.s+f.p)*9:skyH+4+f.v*(VH-skyH-8)+Math.cos(t*.54+f.p)*7;
+  if(x<2||x>VW-2||y<skyH+1||y>VH-2)continue;
+  // Avoid washing out the faces in the middle of the portrait-sized picnic sprites.
+  if(Math.abs(x-px)<43*scale&&y>py-41*scale&&y<py-6*scale)continue;
+  const pulse=.23+.77*Math.pow(.5+.5*Math.sin(t*(.8+f.s*.5)+f.p),2),size=11+f.s*6+pulse*5;
+  ctx.globalCompositeOperation="screen";ctx.globalAlpha=.55+pulse*.45;ctx.drawImage(fireflyGlow,Math.round(x-size/2),Math.round(y-size/2),Math.round(size),Math.round(size));
+  ctx.globalCompositeOperation="source-over";ctx.globalAlpha=.68+pulse*.32;
+  const c=f.warm?"#fff4ac":"#d6f6d9",core=pulse>.76?3:2;
+  rect(ctx,x-core/2,y-core/2,core,core,c);
+  if(pulse>.82&&f.s>.9){ctx.globalAlpha=.73;rect(ctx,x-3,y,2,1,c);rect(ctx,x+2,y,2,1,c);rect(ctx,x,y-3,1,2,c);rect(ctx,x,y+2,1,2,c)}
+ }
+ ctx.restore();
+}
 function drawWorld(t){
+ if(finished){drawNightEnding(t);return}
  ctx.clearRect(0,0,VW,VH);ctx.save();ctx.translate(-Math.round(cam.x),-Math.round(cam.y));
  ctx.drawImage(ground,0,0);
  if(cam.y<340)drawPicnic(ctx)
@@ -701,9 +836,7 @@ function drawWorld(t){
   if(x<cam.x||x>cam.x+VW||y<cam.y||y>cam.y+VH)continue;
   const c=p.p>3?"#f6c6d7":"#f7e1ba";rect(ctx,x,y,p.s+1,1,c);rect(ctx,x+1,y+1,p.s,1,c);
  }
- if(finished){for(let i=0;i<50;i++){let x=330+((i*43)%127)+Math.sin(i+time*.7)*11,y=100+((i*31)%195)+Math.cos(i+time*.8)*8;let a=.35+.6*(.5+.5*Math.sin(time*2+i));ctx.globalAlpha=a;rect(ctx,x,y,2,2,"#fff3b0");ctx.globalAlpha=1}}
  ctx.restore();
- if(finished){rect(ctx,0,0,VW,VH,"#49416532")}
 }
 
 // ===== VESTIDOR POR CAPAS =====
@@ -808,7 +941,7 @@ $("name").addEventListener("input",saveWardrobe);
 renderWardrobe();
 
 function setScreen(id){for(let s of document.querySelectorAll(".screen"))s.classList.toggle("on",s.id===id);$("app").scrollTop=0;$("app").scrollLeft=0}
-function gameUI(on){$("hud").classList.toggle("on",on);$("touch").classList.toggle("on",on);$("hint").classList.toggle("on",on)}
+function gameUI(on){const finale=on&&finished;const hud=$("hud");hud.classList.toggle("on",on);hud.classList.toggle("final-hud",finale);$("readAgainBtn").hidden=!finale;$("touch").classList.toggle("on",on&&!finished);$("hint").classList.toggle("on",on&&!finished)}
 function updProgress(){ $("progress").textContent="✿ "+read.size+" / "+signs.length+" carteles\n"+(finished?"Bajo el árbol ♡":"Sigue el sendero ↑");$("progress").style.whiteSpace="pre-line" }
 function intro(){phase="start";setScreen("start");gameUI(false);cam={x:140,y:4};keys={};target=null;dialog=null;$("dialog").classList.remove("on")}
 async function begin(){
@@ -863,7 +996,8 @@ function interact(){
 $("action").onclick=interact;
 function openLetter(){letterOpened=true;phase="letter";gameUI(false);$("letterName").textContent=pref.name;$("letterBody").replaceChildren();for(let text of CONTENT.letter){const p=document.createElement("p");p.textContent=text;$("letterBody").append(p)}$("signature").textContent=CONTENT.signature;setScreen("letter");$("letterCard").scrollTop=0;$("letterCard").focus({preventScroll:true})}
 $("closeLetter").onclick=()=>{finished=true;phase="play";setScreen(null);gameUI(true);updProgress();target=null;keys={};$("hint").textContent="Puedes quedarte aquí o volver a leer la carta."};
-document.addEventListener("keydown",e=>{if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"," ","Enter"].includes(e.key)&&phase==="play")e.preventDefault();if((e.key==="Enter"||e.key===" "||e.key.toLowerCase()==="e")&&phase==="play"&&!e.repeat){if(e.target.tagName!=="BUTTON")interact();return}if(e.key==="Escape"&&phase==="play"&&!dialog){$("menuBtn").click();return}if(phase!=="play"||dialog||finished)return;keys[e.key]=true;target=null});
+$("readAgainBtn").onclick=()=>{if(finished&&phase==="play"&&!dialog)openLetter()};
+document.addEventListener("keydown",e=>{if(phase==="play"&&finished&&e.target===$("readAgainBtn")&&["Enter"," "].includes(e.key))return;if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"," ","Enter"].includes(e.key)&&phase==="play")e.preventDefault();if((e.key==="Enter"||e.key===" "||e.key.toLowerCase()==="e")&&phase==="play"&&!e.repeat){if(e.target.tagName!=="BUTTON")interact();return}if(e.key==="Escape"&&phase==="play"&&!dialog){$("menuBtn").click();return}if(phase!=="play"||dialog||finished)return;keys[e.key]=true;target=null});
 document.addEventListener("keyup",e=>{keys[e.key]=false});window.addEventListener("blur",()=>{keys={};target=null});
 for(let b of document.querySelectorAll("[data-key]")){let k=b.dataset.key;b.addEventListener("pointerdown",e=>{e.preventDefault();b.setPointerCapture(e.pointerId);keys[k]=true;target=null});for(let ev of ["pointerup","pointercancel","lostpointercapture"])b.addEventListener(ev,()=>keys[k]=false)}
 C.addEventListener("pointerdown",e=>{if(phase!=="play"||dialog||finished)return;let r=C.getBoundingClientRect(),s=Math.min(r.width/VW,r.height/VH),offX=(r.width-VW*s)/2,offY=(r.height-VH*s)/2;let xx=(e.clientX-r.left-offX)/s,yy=(e.clientY-r.top-offY)/s;if(xx<0||xx>VW||yy<0||yy>VH)return;target={x:clamp(cam.x+xx,14,W-14),y:clamp(cam.y+yy,205,H-12)}});
