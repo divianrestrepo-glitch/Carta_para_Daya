@@ -1,6 +1,6 @@
 # Un mensaje para ti
 
-Minijuego web original de fin de año. Versión 0.17.
+Minijuego web original de fin de año. Versión 0.18.
 
 ## Probar
 El juego está en `index.html`. No necesita instalar dependencias ni ejecutar un servidor: descarga el repositorio completo y abre el archivo en el navegador. La ilustración de portada está en assets/daya-divian-v05.webp.
@@ -10,7 +10,7 @@ El juego está en `index.html`. No necesita instalar dependencias ni ejecutar un
 - Los carteles se abren automáticamente al acercarse por primera vez.
 
 ## Editar
-Al comienzo del script dentro de `index.html`, el objeto `CONTENT` contiene seis mensajes de carteles, el diálogo del picnic, los párrafos de la carta y la firma. Los textos siguen siendo provisionales. La ropa y apariencia de Divian también son de prueba en el objeto `host`.
+Al comienzo del script dentro de `index.html`, el objeto `CONTENT` contiene seis mensajes de carteles, el diálogo del picnic, los párrafos de la carta y la firma. Los textos siguen siendo provisionales. El sprite de Divian en el picnic está dibujado a partir de su retrato de portada: cabello ondulado, piel morena, blusa de volantes, chaleco oscuro, collar y falda larga. Se conserva en `assets/adventure/divian-picnic.png`, con pose sentada.
 
 ## Compartir
 Antes de enviar el enlace, sustituir el contenido provisional, revisar la experiencia y publicar la rama main mediante un servicio de hosting estático, por ejemplo GitHub Pages. El repositorio está conectado a Netlify. Aunque el repositorio sea privado, el sitio publicado puede ser accesible mediante su enlace; no almacenar contenido confidencial en archivos públicos del sitio.
