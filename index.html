@@ -181,7 +181,7 @@ p{line-height:1.5}
     <figure class="pair-panel"><div class="pair-art"><img src="assets/daya-divian-v05.webp" alt="Daya y Divian juntas, ilustradas en estilo chibi pixel art"></div><figcaption class="pair-names"><span>Daya</span><span class="heart">♥</span><span>Divian</span></figcaption></figure>
     <div class="start-copy"><p class="overline">Antes de que termine el año</p><h1>Un mensaje<br>para ti.</h1><button id="startBtn" class="startBtn">Comenzar <span aria-hidden="true">→</span></button></div>
    </div>
-   <footer class="start-footer"><span>Versión 0.16</span><span class="hearts" aria-hidden="true">♥ ♡ ♥</span></footer>
+   <footer class="start-footer"><span>Versión 0.17</span><span class="hearts" aria-hidden="true">♥ ♡ ♥</span></footer>
   </main>
  </section>
  <section id="customize" class="screen" aria-label="Personalizar personaje">
@@ -220,7 +220,7 @@ p{line-height:1.5}
     </div>
    </section>
   </div>
-  <footer class="wardrobe-footer"><div class="wardrobe-foot-left"><span class="wardrobe-version">Versión 0.16</span><button class="wardrobe-btn" id="backBtn" type="button">Volver</button></div><div class="wardrobe-foot-right"><button id="wardrobeReset" class="wardrobe-btn" type="button">Quitar todo</button><button class="wardrobe-btn go" id="playBtn" type="button">Iniciar aventura →</button></div></footer>
+  <footer class="wardrobe-footer"><div class="wardrobe-foot-left"><span class="wardrobe-version">Versión 0.17</span><button class="wardrobe-btn" id="backBtn" type="button">Volver</button></div><div class="wardrobe-foot-right"><button id="wardrobeReset" class="wardrobe-btn" type="button">Quitar todo</button><button class="wardrobe-btn go" id="playBtn" type="button">Iniciar aventura →</button></div></footer>
  </main>
  </section>
  <div id="hud"><div id="progress" class="hudBox"></div><button id="menuBtn" aria-label="Pausar juego">Ⅱ</button></div>
@@ -237,7 +237,9 @@ p{line-height:1.5}
  </article></section>
  <section id="pause" class="screen"><div class="card"><h2>Un momentito</h2><p class="help">Camina con las flechas, WASD o los controles táctiles. Acércate a los carteles para leerlos. Sigue el sendero.</p><button id="resumeBtn" class="primary">Continuar</button><br><button class="secondary" id="resetBtn">Volver al inicio</button></div></section>
 </div>
-<script src="assets/wardrobe.js?v=0.16"></script>
+<script src="assets/wardrobe.js?v=0.17"></script>
+<script src="assets/adventure/manifest.js?v=0.17"></script>
+<script src="assets/adventure/sprite.js?v=0.17"></script>
 <script>
 "use strict";
 // ===== TEXTOS PROVISIONALES: sustituir aquí antes de compartir el juego =====
@@ -262,6 +264,7 @@ function fitCanvas(){const ratio=window.innerWidth/window.innerHeight;if(ratio<1
 fitCanvas();window.addEventListener("resize",fitCanvas);
 const pref={skin:"#b78158",hair:"#352a2e",clothes:"#b5779d",hairStyle:"Largo",name:"Daya"};
 const host={skin:"#a97651",hair:"#30252e",clothes:"#59445f",hairStyle:"Largo"};
+let dayaFrames=null;
 let phase="start",keys={},dialog=null,letterOpened=false,finished=false,pausedFrom="start",player={x:370,y:1320,dir:0},cam={x:0,y:H-VH},target=null,time=0,walk=0,last=0,read=new Set();
 let tracked=null;
 const pathPoints=[[340,1440],[355,1300],[300,1180],[410,1050],[470,920],[340,790],[285,660],[410,520],[445,390],[380,248],[380,180]];
@@ -417,6 +420,11 @@ function sprite(g,x,y,a,dir=0,step=0,sitting=false,scale=1){
  if(a.hairStyle==="Largo"){rect(g,-7,-28,2,15,hair);rect(g,5,-27,2,14,hair)}
  g.restore();
 }
+function drawDaya(g,x,y,dir=0,walking=0,sitting=false){
+ if(!dayaFrames)return;
+ shadow(g,x,y+(sitting?2:0),sitting?11:10,sitting?4:3);
+ window.DAYA_ADVENTURE.draw(g,dayaFrames,x,y,dir,walking,sitting);
+}
 function tree(g){drawBloomTree(g,377,199,1,9898,false)}
 function drawPicnic(g){
  const x=picnic.x,y=picnic.y;shadow(g,x,y+7,48,16);
@@ -428,7 +436,7 @@ function drawPicnic(g){
  rect(g,x+3,y+6,5,5,"#faf0d6");rect(g,x+7,y+7,2,2,"#c6a38f");rect(g,x+4,y+4,3,2,"#ab7a56");
  if(!letterOpened){rect(g,x-5,y-13,13,9,"#9b765d");rect(g,x-4,y-12,11,7,"#fff0d1");rect(g,x-1,y-9,5,1,"#d58da4");rect(g,x+1,y-10,1,3,"#d58da4")}
  sprite(g,x-15,y-4,host,0,0,true,1);
- if(finished)sprite(g,x+13,y-4,pref,0,0,true,1);
+ if(finished)drawDaya(g,x+13,y-4,0,0,true);
 }
 function drawSign(g,s){
  let x=s.x,y=s.y;shadow(g,x,y+2,9,3);rect(g,x-2,y-18,4,20,"#89694f");rect(g,x-1,y-17,2,17,"#b5895e");
@@ -441,7 +449,7 @@ function drawWorld(t){
  ctx.drawImage(ground,0,0);
  if(cam.y<340){tree(ctx);drawPicnic(ctx)}
  for(let s of signs)if(s.y>cam.y-30&&s.y<cam.y+VH+40)drawSign(ctx,s);
- if(phase!=="start"&&phase!=="customize"&&!finished)sprite(ctx,player.x,player.y,pref,player.dir,Math.sin(walk)*2,false);
+ if(phase!=="start"&&phase!=="customize"&&!finished)drawDaya(ctx,player.x,player.y,player.dir,walk,false);
  for(let b of butterflies){
   let x=b.x+Math.sin(time*.8+b.p)*11,y=b.y+Math.cos(time*.9+b.p)*7;
   if(y<cam.y||y>cam.y+VH||x<cam.x||x>cam.x+VW)continue;
@@ -548,11 +556,12 @@ function renderWardrobe(resetScroll=false){
 }
 for(const button of $("accessorySide").querySelectorAll("[data-side]"))button.onclick=()=>{accessorySide=button.dataset.side;saveWardrobe();renderWardrobe()};
 $("wardrobeReset").onclick=()=>{for(const c of wardrobeCategories)wardrobeSelection[c.key]=null;accessorySide="original";saveWardrobe();renderWardrobe()};
-function applyWardrobeToGame(){
- pref.wardrobe={...wardrobeSelection,hairAccessorySide:accessorySide};
- // Los sprites del paseo siguen siendo los anteriores durante el desarrollo del catálogo.
- // Cada prenda puede incluir opcionalmente game:{hair,skin,clothes,hairStyle} para adaptar su apariencia.
- for(const c of wardrobeCategories){const props=selectedItem(c.key)?.game;if(props)for(const key of ["hair","skin","clothes","hairStyle"])if(typeof props[key]==="string")pref[key]=props[key]}
+async function applyWardrobeToGame(){
+ // Capture all chosen IDs, including accessory position; bake four directions and three poses.
+ const outfit={...wardrobeSelection},side=accessorySide;
+ if(!window.DAYA_ADVENTURE)throw new Error("No se cargó el atlas del personaje");
+ dayaFrames=await window.DAYA_ADVENTURE.prepare(outfit,side);
+ pref.wardrobe={...outfit,hairAccessorySide:side};
 }
 restoreWardrobe();
 $("name").addEventListener("input",saveWardrobe);
@@ -562,8 +571,26 @@ function setScreen(id){for(let s of document.querySelectorAll(".screen"))s.class
 function gameUI(on){$("hud").classList.toggle("on",on);$("touch").classList.toggle("on",on);$("hint").classList.toggle("on",on)}
 function updProgress(){ $("progress").textContent="✿ "+read.size+" / "+signs.length+" carteles\n"+(finished?"Bajo el árbol ♡":"Sigue el sendero ↑");$("progress").style.whiteSpace="pre-line" }
 function intro(){phase="start";setScreen("start");gameUI(false);cam={x:140,y:4};keys={};target=null;dialog=null;$("dialog").classList.remove("on")}
-function begin(){
- pref.name=$("name").value.trim()||"Daya";applyWardrobeToGame();document.activeElement.blur();phase="play";setScreen(null);gameUI(true);keys={};target=null;read.clear();letterOpened=false;finished=false;dialog=null;player={x:pathX(1350),y:1350,dir:1};cam={x:clamp(player.x-VW/2,0,W-VW),y:H-VH};updProgress();$("hint").textContent="Flechas / WASD · acércate a los carteles";
+async function begin(){
+ const button=$("playBtn");
+ if(button.disabled)return;
+ button.disabled=true;button.textContent="Preparando personaje…";button.removeAttribute("title");
+ try{
+  // If she changes a garment while the atlas is loading, use the last choice.
+  let snapshot;
+  do{
+   snapshot=JSON.stringify([wardrobeSelection,accessorySide]);
+   await applyWardrobeToGame();
+   if(phase!=="customize")return;
+  }while(snapshot!==JSON.stringify([wardrobeSelection,accessorySide]));
+  pref.name=$("name").value.trim()||"Daya";document.activeElement.blur();phase="play";setScreen(null);gameUI(true);keys={};target=null;read.clear();letterOpened=false;finished=false;dialog=null;walk=0;player={x:pathX(1350),y:1350,dir:1};cam={x:clamp(player.x-VW/2,0,W-VW),y:H-VH};updProgress();$("hint").textContent="Flechas / WASD · acércate a los carteles";
+  button.textContent="Iniciar aventura →";
+ }catch(err){
+  console.warn("Personaje no cargado",err);button.textContent="Reintentar carga →";button.title="No se pudo cargar el personaje. Vuelve a intentarlo.";
+ }finally{
+  button.disabled=false;
+  if(phase==="start")button.textContent="Iniciar aventura →";
+ }
 }
 $("startBtn").onclick=()=>{phase="customize";setScreen("customize");refreshPreview()};
 $("backBtn").onclick=intro;$("playBtn").onclick=begin;

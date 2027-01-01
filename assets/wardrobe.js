@@ -1,4 +1,4 @@
-/* Catálogo editable del vestidor de Daya — versión 0.16.
+/* Catálogo editable del vestidor de Daya — versión 0.17.
  * 50 peinados, 20 accesorios de cabello, 10 camisas, 16 collares, 11 partes de abajo, 10 medias, 6 pares de zapatos y 7 bolsas.
  * Cada item: {id:"id-unico",label:"Nombre",src:"assets/wardrobe/item.webp",
  * thumbnail:"assets/wardrobe/miniatura.webp", backSrc:"assets/wardrobe/pelo-trasero.webp"}
