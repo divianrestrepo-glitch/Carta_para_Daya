@@ -1,6 +1,6 @@
 # Un mensaje para ti
 
-Minijuego web original de fin de año. Versión 0.19.
+Minijuego web original de fin de año. Versión 0.20.
 
 ## Probar
 El juego está en `index.html`. No necesita instalar dependencias ni ejecutar un servidor: descarga el repositorio completo y abre el archivo en el navegador. La ilustración de portada está en assets/daya-divian-v05.webp.
@@ -19,6 +19,10 @@ Antes de enviar el enlace, sustituir el contenido provisional, revisar la experi
 El modelo de referencia se conserva en `assets/avatar-base.webp` (832 × 1248, transparencia original). `assets/wardrobe.js` define las ocho categorías. El catálogo incluye 50 peinados, 20 accesorios de cabello, 16 collares, 10 camisas, 11 partes de abajo, 10 medias, 6 pares de zapatos y 7 bolsas (130 opciones). Las capas de zapatos se dibujan sobre las medias y debajo de las prendas inferiores. Cada prenda se superpone sobre el modelo mediante un archivo transparente del mismo tamaño y alineación. Las bolsas son independientes y se superponen sobre la ropa. La selección de prendas, la posición de accesorios y el nombre se guardan automáticamente en el almacenamiento local del navegador y se restauran al recargar. «Quitar todo» limpia la ropa guardada. El sprite de Daya se compone automáticamente con las 130 opciones del vestidor, conservando peinados, ropa, accesorios y bolsas en cuatro direcciones con tres fotogramas de marcha. Los atlas originales están en assets/adventure/; se precargan y se componen una vez al iniciar el recorrido. Las vistas laterales y traseras son adaptaciones pixel art de las prendas, no fotografías de esas vistas.
 
 ## Paisaje (v0.7)
-La pradera usa bancos densos de flores, césped variado, árboles de flor rosados y lavanda, mariposas y pétalos. La decoración está precalculada en el lienzo del mapa para reducir el trabajo de dibujo por cuadro. Sendero, carteles, controles y escena del picnic conservan su funcionamiento.
+La pradera usa bancos densos de flores, césped variado, árboles de flor rosados y lavanda, mariposas y pétalos. La decoración está precalculada en el lienzo del mapa para reducir el trabajo de dibujo por cuadro. Sendero, carteles y controles conservan su funcionamiento.
+
+## Picnic (v0.20)
+El claro del picnic tiene árboles de cerezo, margaritas y lavanda, una manta de cuadros lavanda y crema, una cesta de mimbre, limonada rosada, croissants, fresas y dos tazas. El dibujo original de la manta y los objetos se conserva en `assets/adventure/picnic-setup.png` (164 × 114 px, RGBA); se puede regenerar con `python tools/generate_picnic.py`. El claro se pinta una sola vez y el diálogo, la carta y la interacción se mantienen.
 
 Para regenerar los atlas después de editar prendas: con Python (Pillow y NumPy) y Node instalados, ejecutar `python tools/generate_adventure_sprites.py` desde el repositorio. El sitio sigue funcionando sin instalar dependencias.
+

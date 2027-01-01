@@ -181,7 +181,7 @@ p{line-height:1.5}
     <figure class="pair-panel"><div class="pair-art"><img src="assets/daya-divian-v05.webp" alt="Daya y Divian juntas, ilustradas en estilo chibi pixel art"></div><figcaption class="pair-names"><span>Daya</span><span class="heart">♥</span><span>Divian</span></figcaption></figure>
     <div class="start-copy"><p class="overline">Antes de que termine el año</p><h1>Un mensaje<br>para ti.</h1><button id="startBtn" class="startBtn">Comenzar <span aria-hidden="true">→</span></button></div>
    </div>
-   <footer class="start-footer"><span>Versión 0.19</span><span class="hearts" aria-hidden="true">♥ ♡ ♥</span></footer>
+   <footer class="start-footer"><span>Versión 0.20</span><span class="hearts" aria-hidden="true">♥ ♡ ♥</span></footer>
   </main>
  </section>
  <section id="customize" class="screen" aria-label="Personalizar personaje">
@@ -220,7 +220,7 @@ p{line-height:1.5}
     </div>
    </section>
   </div>
-  <footer class="wardrobe-footer"><div class="wardrobe-foot-left"><span class="wardrobe-version">Versión 0.19</span><button class="wardrobe-btn" id="backBtn" type="button">Volver</button></div><div class="wardrobe-foot-right"><button id="wardrobeReset" class="wardrobe-btn" type="button">Quitar todo</button><button class="wardrobe-btn go" id="playBtn" type="button">Iniciar aventura →</button></div></footer>
+  <footer class="wardrobe-footer"><div class="wardrobe-foot-left"><span class="wardrobe-version">Versión 0.20</span><button class="wardrobe-btn" id="backBtn" type="button">Volver</button></div><div class="wardrobe-foot-right"><button id="wardrobeReset" class="wardrobe-btn" type="button">Quitar todo</button><button class="wardrobe-btn go" id="playBtn" type="button">Iniciar aventura →</button></div></footer>
  </main>
  </section>
  <div id="hud"><div id="progress" class="hudBox"></div><button id="menuBtn" aria-label="Pausar juego">Ⅱ</button></div>
@@ -266,6 +266,8 @@ const pref={skin:"#b78158",hair:"#352a2e",clothes:"#b5779d",hairStyle:"Largo",na
 const host={skin:"#a97651",hair:"#30252e",clothes:"#59445f",hairStyle:"Largo"};
 const divianPicnicSprite=new Image();
 divianPicnicSprite.src="assets/adventure/divian-picnic.png?v=0.19";
+const picnicSetupSprite=new Image();
+picnicSetupSprite.src="assets/adventure/picnic-setup.png?v=0.20";
 let dayaFrames=null;
 let phase="start",keys={},dialog=null,letterOpened=false,finished=false,pausedFrom="start",player={x:370,y:1320,dir:0},cam={x:0,y:H-VH},target=null,time=0,walk=0,last=0,read=new Set();
 let tracked=null;
@@ -378,7 +380,53 @@ function paintGround(){
  oval(gg,390,245,76,40,"#a9c68a");oval(gg,390,251,68,35,"#b5cc92");
  for(const f of flowers)flower(gg,f);
  for(const t of sakuraTrees)drawBloomTree(gg,t.x,t.y,t.s,t.seed,t.lav);
+ // The picnic has its own palette and seeded details; the rest of the meadow stays unchanged.
+ paintPicnicClearing(gg);
 }
+function paintPicnicClearing(g){
+ const x=picnic.x,y=picnic.y,r=rng(12027);
+ // Step-edged glade with soft yellow-green grass. The southern edge opens onto the existing path.
+ oval(g,x,y+1,98,70,"#a7be85");
+ oval(g,x,y,94,66,"#b1c989");
+ oval(g,x-4,y-4,87,58,"#b8ce8b");
+ for(let i=0;i<230;i++){
+  const dx=Math.round((r()-.5)*180),dy=Math.round((r()-.5)*124);
+  if((dx/91)**2+(dy/63)**2>.96)continue;
+  if(dy>49&&Math.abs(x+dx-pathX(y+dy))<30)continue;
+  const xx=x+dx,yy=y+dy;
+  const c=["#a4bc80","#b3cb88","#c1d694","#9fba7b"][Math.floor(r()*4)];
+  rect(g,xx,yy,2+Math.floor(r()*6),2,c);
+  if(r()>.52){rect(g,xx,yy-2,1,3,c);rect(g,xx-2,yy-1,1,2,c)}
+ }
+ // A short grassy transition instead of a sharply cut path into the blanket.
+ for(let yy=y+55;yy<y+71;yy+=2){
+  const p=pathX(yy),w=7+Math.round((yy-y-55)*1.55);
+  rect(g,p-w-3,yy,w*2+6,2,"#d2c890");
+  rect(g,p-w,yy,w*2,2,"#e1d0a5");
+ }
+ // White daisies, lavender stalks and little pink flowers around the cloth.
+ const border=[];
+ for(let i=0;i<240;i++){
+  const dx=Math.round((r()-.5)*190),dy=Math.round((r()-.5)*132);
+  if((dx/96)**2+(dy/67)**2>1)continue;
+  if(Math.abs(dx)<73&&dy>-43&&dy<51)continue;
+  if(dy>49&&Math.abs(x+dx-pathX(y+dy))<34)continue;
+  const pick=r();
+  border.push({x:x+dx,y:y+dy,c:pick<.55?2:pick<.81?5:0,kind:pick>=.55&&pick<.81?2:pick>.81?3:1,s:r()<.17?1.4:.85});
+ }
+ border.sort((a,b)=>a.y-b.y);
+ for(const f of border)flower(g,f);
+ // Tiny loose sakura petals inside the opening.
+ for(let i=0;i<40;i++){
+  const dx=Math.round((r()-.5)*170),dy=Math.round((r()-.5)*116);
+  if((dx/91)**2+(dy/63)**2<1)rect(g,x+dx,y+dy,2,1,i%3===0?"#f2d2c3":"#e8afc1");
+ }
+ // Framing cherry trees are static and cached with the ground.
+ drawBloomTree(g,293,215,.58,6501,false);
+ drawBloomTree(g,487,211,.60,6502,false);
+ drawBloomTree(g,377,199,.95,9898,false);
+}
+
 // A layered cherry blossom tree, drawn at a consistent pixel scale.
 function drawBloomTree(g,x,y,s=1,seed=9898,lav=false){
  g.save();g.translate(Math.round(x),Math.round(y));g.scale(s,s);
@@ -437,18 +485,37 @@ function drawDivian(g,x,y){
  g.drawImage(divianPicnicSprite,Math.round(x)-20,Math.round(y)-45);
  g.restore();
 }
-function tree(g){drawBloomTree(g,377,199,1,9898,false)}
 function drawPicnic(g){
- const x=picnic.x,y=picnic.y;shadow(g,x,y+7,48,16);
- rect(g,x-37,y-21,74,43,"#b36e77");rect(g,x-35,y-19,70,39,"#f3d9c0");
- for(let j=0;j<7;j++)for(let i=0;i<12;i++)rect(g,x-35+i*6,y-19+j*6,6,6,(i+j)%2?"#d99ba4":"#f4dec7");
- // cesta, comida y flor
- rect(g,x+20,y-20,13,13,"#966e4b");rect(g,x+22,y-18,9,7,"#c89a67");rect(g,x+22,y-24,8,2,"#8d6849");rect(g,x+21,y-23,2,5,"#8d6849");rect(g,x+31,y-23,2,5,"#8d6849");rect(g,x+22,y-15,9,1,"#9e754e");
- oval(g,x-19,y+5,7,4,"#fff2dd");rect(g,x-24,y,10,5,"#e1b989");rect(g,x-21,y-2,4,3,"#f8d2b0");rect(g,x-20,y-3,2,1,"#bc647f");
- rect(g,x+3,y+6,5,5,"#faf0d6");rect(g,x+7,y+7,2,2,"#c6a38f");rect(g,x+4,y+4,3,2,"#ab7a56");
- if(!letterOpened){rect(g,x-5,y-13,13,9,"#9b765d");rect(g,x-4,y-12,11,7,"#fff0d1");rect(g,x-1,y-9,5,1,"#d58da4");rect(g,x+1,y-10,1,3,"#d58da4")}
- drawDivian(g,x-18,y-4);
- if(finished)drawDaya(g,x+13,y-4,0,0,true);
+ const x=picnic.x,y=picnic.y;
+ if(picnicSetupSprite.complete&&picnicSetupSprite.naturalWidth){
+  g.save();g.imageSmoothingEnabled=false;
+  g.drawImage(picnicSetupSprite,Math.round(x)-82,Math.round(y)-44);
+  g.restore();
+ }else{
+  // Inline fallback keeps the scene visible if the original picnic art is still loading.
+  shadow(g,x,y+30,66,14);
+  for(let row=0;row<6;row++){
+   const half=51+row*3;
+   for(let col=0;col<8;col++){
+    const left=Math.round(x-half+2*half*col/8),right=Math.round(x-half+2*half*(col+1)/8);
+    rect(g,left,y-20+row*10,right-left,10,(row+col)%2?"#fff1e5":"#b3a0db");
+   }
+  }
+  rect(g,x+36,y-12,31,22,"#ba9157");
+  for(let j=0;j<4;j++)for(let i=0;i<4;i++)rect(g,x+38+i*7+(j%2)*2,y-10+j*5,5,2,"#edc97e");
+  rect(g,x+43,y-27,17,3,"#b68c52");rect(g,x+41,y-24,3,12,"#b68c52");rect(g,x+59,y-24,3,12,"#b68c52");
+  rect(g,x-59,y-17,14,20,"#fff2e4");rect(g,x-56,y-11,8,13,"#edb9b8");rect(g,x-54,y-26,4,9,"#e299a8");
+  oval(g,x-7,y+22,14,8,"#dbede0");rect(g,x-15,y+19,16,5,"#dfb36e");
+ }
+ drawDivian(g,x-24,y+5);
+ if(finished)drawDaya(g,x+24,y+5,0,0,true);
+ // The original letter remains visible and interactive, now between the two seats.
+ if(!letterOpened){
+  rect(g,x-8,y+5,16,10,"#8d758e");rect(g,x-7,y+6,14,8,"#fff2e6");
+  rect(g,x-6,y+7,3,1,"#dfc0ca");rect(g,x-3,y+8,3,1,"#dfc0ca");rect(g,x,y+9,2,1,"#dfc0ca");
+  rect(g,x+2,y+8,3,1,"#dfc0ca");rect(g,x+5,y+7,1,1,"#dfc0ca");
+  rect(g,x-2,y+9,4,2,"#d98da6");rect(g,x-1,y+11,2,1,"#d98da6");
+ }
 }
 function drawSign(g,s){
  let x=s.x,y=s.y;shadow(g,x,y+2,9,3);rect(g,x-2,y-18,4,20,"#89694f");rect(g,x-1,y-17,2,17,"#b5895e");
@@ -459,7 +526,7 @@ function drawSign(g,s){
 function drawWorld(t){
  ctx.clearRect(0,0,VW,VH);ctx.save();ctx.translate(-Math.round(cam.x),-Math.round(cam.y));
  ctx.drawImage(ground,0,0);
- if(cam.y<340){tree(ctx);drawPicnic(ctx)}
+ if(cam.y<340)drawPicnic(ctx)
  for(let s of signs)if(s.y>cam.y-30&&s.y<cam.y+VH+40)drawSign(ctx,s);
  if(phase!=="start"&&phase!=="customize"&&!finished)drawDaya(ctx,player.x,player.y,player.dir,walk,false);
  for(let b of butterflies){
