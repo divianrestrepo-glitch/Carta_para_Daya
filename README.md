@@ -1,6 +1,6 @@
 # Un mensaje para ti
 
-Minijuego web original de fin de año. Versión 0.22.
+Minijuego web original de fin de año. Versión 0.23.
 
 ## Probar
 El juego está en `index.html`. No necesita instalar dependencias ni ejecutar un servidor: descarga el repositorio completo y abre el archivo en el navegador. La ilustración de portada está en assets/daya-divian-v05.webp.
@@ -17,6 +17,9 @@ Al iniciar aventura se prepara el personaje y aparece una ventana de chat retro 
 
 ## Carteles del sendero (v0.22)
 Los seis carteles contienen mensajes personales de Divian (`CONTENT.signs`). Al acercarse se abre una ventana de chat retro con la misma paleta y decoración pixel art que la bienvenida. «Seguir caminando» cierra el mensaje; se conserva el contador, la relectura y la interacción original del picnic.
+
+## Encuentro del picnic (v0.23)
+Al encontrarse con Divian se abre un diálogo tipo novela visual sobre la pradera atenuada, con un retrato transparente de medio cuerpo basado en Divian, personaje derecho de la portada, sonriendo y sonrojada (`assets/adventure/divian-dialog.webp`). Los tres mensajes del encuentro y el acceso a la carta conservan su funcionamiento. Los seis carteles mantienen el estilo chat y sus textos.
 
 ## Compartir
 Antes de enviar el enlace, sustituir el contenido provisional, revisar la experiencia y publicar la rama main mediante un servicio de hosting estático, por ejemplo GitHub Pages. El repositorio está conectado a Netlify. Aunque el repositorio sea privado, el sitio publicado puede ser accesible mediante su enlace; no almacenar contenido confidencial en archivos públicos del sitio.

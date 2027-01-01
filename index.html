@@ -248,6 +248,47 @@ p{line-height:1.5}
 #dialog.sign-dialog #next:active{transform:translate(2px,2px);box-shadow:inset 2px 2px #e8efff,1px 1px #a38dbf}
 @media(max-width:520px){#dialog.sign-dialog{width:calc(100% - 24px);border-width:3px;outline-width:2px;padding:7px 8px 10px;gap:8px;box-shadow:4px 5px 0 #a68fc8a0,0 0 0 100vmax #46335450}#dialog.sign-dialog .sign-stickers{height:27px;padding:0 4px;gap:4px}#dialog.sign-dialog .sign-stickers .intro-sticker{font-size:1.85px}#dialog.sign-dialog .sign-stickers .star,#dialog.sign-dialog .sign-stickers .violet{font-size:1.65px}#dialog.sign-dialog .dialog-heading{min-height:39px;padding:5px 8px;gap:6px}#dialog.sign-dialog .dialog-heading .intro-sticker{font-size:1.25px}#dialog.sign-dialog .sign-sender{padding:6px 9px}#dialog.sign-dialog .sign-sender .intro-avatar{width:33px;height:33px}#dialog.sign-dialog .sign-sender .intro-avatar img{width:42px}#dialog.sign-dialog .dialog-message{padding:11px 9px 14px}#dialog.sign-dialog #dialogText{padding:10px 11px;font-size:13px;line-height:1.53}#dialog.sign-dialog .foot{padding:8px 9px}#dialog.sign-dialog #next{font-size:12px;padding:9px 11px}}
 @media(max-height:460px){#dialog.sign-dialog{max-height:calc(100dvh - 16px);padding:7px 9px;gap:6px}#dialog.sign-dialog .sign-stickers{display:none}#dialog.sign-dialog .dialog-heading{min-height:34px;padding:4px 9px}#dialog.sign-dialog .sign-sender{padding:4px 9px}#dialog.sign-dialog .dialog-message{padding:9px 12px}#dialog.sign-dialog #dialogText{font-size:14px;line-height:1.45;padding:8px 12px}#dialog.sign-dialog #next{min-height:32px;padding:7px 10px}}
+
+/* Encounter at the picnic — portrait-led visual-novel dialogue, distinct from the six sign popups. */
+#dialog .vn-only{display:none}
+#dialog.vn-dialog{
+ inset:0;margin:0;width:100%;height:100%;max-height:none;transform:none;background:linear-gradient(180deg,#38283d35 0%,#38283d57 45%,#292033a6 100%);
+ border:0;outline:0;border-radius:0;box-shadow:none;padding:18px max(18px,calc((100vw - 1080px)/2)) max(15px,env(safe-area-inset-bottom));overflow:hidden;touch-action:pan-y;overscroll-behavior:contain;color:#49364f;font-family:ui-monospace,Consolas,"Courier New",monospace
+}
+#dialog.vn-dialog.on{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);grid-template-rows:minmax(0,1fr) auto auto;column-gap:clamp(12px,2vw,26px);row-gap:0;align-items:end}
+#dialog.vn-dialog .vn-portrait{display:flex;grid-column:1;grid-row:1/4;position:relative;align-self:end;justify-self:end;justify-content:center;align-items:flex-end;width:100%;max-width:460px;height:min(71dvh,550px);max-height:100%;min-height:0;pointer-events:none}
+#dialog.vn-dialog .vn-portrait img{display:block;max-width:100%;width:100%;height:100%;object-fit:contain;object-position:center bottom;image-rendering:pixelated;filter:drop-shadow(1px 0 #fff0f5) drop-shadow(-1px 0 #fff0f5) drop-shadow(0 -1px #fff0f5) drop-shadow(2px 3px #3e294d77)}
+#dialog.vn-dialog .dialog-heading{grid-column:2;grid-row:2;justify-self:start;align-self:end;z-index:1;margin:0 0 -3px 15px;padding:8px 19px 9px;border:3px solid #684d78;outline:2px solid #fff5ff;background:#f4bee0;box-shadow:inset 2px 2px #fce9f7,3px 0 0 #8e74ad;min-width:120px}
+#dialog.vn-dialog #dialogTitle{margin:0;color:#5d3c6e;font-family:"Daya Pixel",ui-monospace,monospace;font-size:clamp(17px,2.3vw,22px);font-weight:normal;line-height:1.18;text-transform:none;letter-spacing:0;text-align:center}
+#dialog.vn-dialog .dialog-panel{grid-column:2;grid-row:3;justify-self:start;align-self:end;position:relative;min-width:0;width:min(100%,650px);background:#fcf1fa;border:4px solid #684d78;outline:2px solid #fff5ff;box-shadow:inset 3px 3px 0 #fff9fc,inset -3px -3px 0 #e2c9ec,5px 6px 0 #48335570}
+#dialog.vn-dialog .dialog-panel::before{content:"";position:absolute;left:-10px;top:35px;width:13px;height:13px;transform:rotate(45deg);border-left:4px solid #684d78;border-bottom:4px solid #684d78;background:#fcf1fa}
+#dialog.vn-dialog .dialog-message{padding:clamp(15px,3vw,26px) clamp(16px,3vw,30px) 8px;position:relative;min-width:0}
+#dialog.vn-dialog #dialogText{font-family:ui-monospace,Consolas,"Courier New",monospace;font-size:clamp(16px,2vw,19px);font-weight:600;line-height:1.57;color:#4e3a54;min-height:3.5em;max-height:34dvh;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;white-space:pre-wrap;overflow-wrap:break-word;letter-spacing:0}
+#dialog.vn-dialog .foot{display:flex;align-items:center;justify-content:flex-end;margin:0;padding:8px 14px 13px}
+#dialog.vn-dialog #next{background:#d8c7f3;color:#503e74;border:2px solid #8c73b4;box-shadow:inset 2px 2px #f4ebff,3px 3px #b69ad7;padding:10px 15px;min-height:42px;font-weight:700;line-height:1.2;font-size:13px;touch-action:manipulation}
+#dialog.vn-dialog #next:hover{background:#e9d7fa}
+#dialog.vn-dialog #next:active{transform:translate(2px,2px);box-shadow:inset 2px 2px #f4ebff,1px 1px #b69ad7}
+@media(max-width:640px){
+ #dialog.vn-dialog{padding:8px 13px max(13px,env(safe-area-inset-bottom))}
+ #dialog.vn-dialog.on{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto auto;column-gap:0}
+ #dialog.vn-dialog .vn-portrait{grid-column:1;grid-row:1;justify-self:center;align-self:end;height:min(49dvh,345px);max-width:335px;max-height:100%;margin-bottom:0}
+ #dialog.vn-dialog .dialog-heading{grid-column:1;grid-row:2;margin-left:12px;padding:6px 15px 7px;min-width:100px}
+ #dialog.vn-dialog .dialog-panel{grid-column:1;grid-row:3;width:100%;border-width:3px;box-shadow:inset 2px 2px 0 #fff9fc,inset -2px -2px 0 #e2c9ec,3px 4px 0 #48335570}
+ #dialog.vn-dialog .dialog-panel::before{display:none}
+ #dialog.vn-dialog .dialog-message{padding:13px 15px 6px}
+ #dialog.vn-dialog #dialogText{font-size:14px;line-height:1.55;min-height:3.4em;max-height:28dvh}
+ #dialog.vn-dialog .foot{padding:7px 12px 10px}
+ #dialog.vn-dialog #next{font-size:12px;min-height:38px;padding:9px 12px}
+}
+@media(max-height:420px) and (min-width:641px){
+ #dialog.vn-dialog{padding:8px max(12px,calc((100vw - 900px)/2)) 10px}
+ #dialog.vn-dialog .vn-portrait{height:min(83dvh,325px)}
+ #dialog.vn-dialog .dialog-message{padding:12px 18px 5px}
+ #dialog.vn-dialog #dialogText{font-size:14px;min-height:2.6em;line-height:1.45}
+ #dialog.vn-dialog .foot{padding:6px 10px 9px}
+ #dialog.vn-dialog #next{min-height:36px;padding:8px 12px}
+}
+@media(prefers-reduced-motion:no-preference){#dialog.vn-dialog.on .vn-portrait{animation:vn-appear .24s ease-out both}@keyframes vn-appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}}
 </style>
 </head>
 <body>
@@ -260,7 +301,7 @@ p{line-height:1.5}
     <figure class="pair-panel"><div class="pair-art"><img src="assets/daya-divian-v05.webp" alt="Daya y Divian juntas, ilustradas en estilo chibi pixel art"></div><figcaption class="pair-names"><span>Daya</span><span class="heart">♥</span><span>Divian</span></figcaption></figure>
     <div class="start-copy"><p class="overline">Antes de que termine el año</p><h1>Un mensaje<br>para ti.</h1><button id="startBtn" class="startBtn">Comenzar <span aria-hidden="true">→</span></button></div>
    </div>
-   <footer class="start-footer"><span>Versión 0.22</span><span class="hearts" aria-hidden="true">♥ ♡ ♥</span></footer>
+   <footer class="start-footer"><span>Versión 0.23</span><span class="hearts" aria-hidden="true">♥ ♡ ♥</span></footer>
   </main>
  </section>
  <section id="customize" class="screen" aria-label="Personalizar personaje">
@@ -299,7 +340,7 @@ p{line-height:1.5}
     </div>
    </section>
   </div>
-  <footer class="wardrobe-footer"><div class="wardrobe-foot-left"><span class="wardrobe-version">Versión 0.22</span><button class="wardrobe-btn" id="backBtn" type="button">Volver</button></div><div class="wardrobe-foot-right"><button id="wardrobeReset" class="wardrobe-btn" type="button">Quitar todo</button><button class="wardrobe-btn go" id="playBtn" type="button">Iniciar aventura →</button></div></footer>
+  <footer class="wardrobe-footer"><div class="wardrobe-foot-left"><span class="wardrobe-version">Versión 0.23</span><button class="wardrobe-btn" id="backBtn" type="button">Volver</button></div><div class="wardrobe-foot-right"><button id="wardrobeReset" class="wardrobe-btn" type="button">Quitar todo</button><button class="wardrobe-btn go" id="playBtn" type="button">Iniciar aventura →</button></div></footer>
  </main>
  </section>
 
@@ -325,6 +366,7 @@ p{line-height:1.5}
   <div></div><button class="ctrl" data-key="ArrowDown" aria-label="Abajo">↓</button><div></div>
  </div><button id="action" class="ctrl">LEER</button></div>
  <div id="dialog" role="dialog" aria-labelledby="dialogTitle" aria-describedby="dialogText" aria-live="polite">
+  <div class="vn-only vn-portrait"><img src="assets/adventure/divian-dialog.webp?v=0.23" alt="Divian sonríe, con las mejillas sonrojadas, vestida con su blusa de volantes y chaleco oscuro." decoding="async"></div>
   <div class="sign-only sign-stickers" aria-hidden="true"><span class="intro-sticker moon"></span><span class="intro-sticker heart"></span><span class="intro-sticker star"></span><span class="intro-sticker bow"></span><span class="intro-sticker flower"></span></div>
   <div class="dialog-heading"><span class="sign-only intro-sticker envelope" aria-hidden="true"></span><div id="dialogTitle"></div><span class="sign-only sign-title-heart" aria-hidden="true">♡</span></div>
   <div class="dialog-panel">
@@ -794,8 +836,8 @@ $("backBtn").onclick=intro;$("playBtn").onclick=begin;
 $("menuBtn").onclick=()=>{if(dialog)return;pausedFrom=phase;phase="pause";keys={};target=null;setScreen("pause");gameUI(false)};
 $("resumeBtn").onclick=()=>{phase=pausedFrom;if(phase==="start")intro();else{setScreen(null);gameUI(true)}};
 $("resetBtn").onclick=()=>{finished=false;letterOpened=false;read.clear();intro()};
-function showDialog(title,lines,onEnd,kind=""){dialog={title,lines,index:0,onEnd,kind};target=null;keys={};$("dialog").classList.toggle("sign-dialog",kind==="sign");$("dialog").classList.add("on");$("dialog").scrollTop=0;$("touch").classList.remove("on");$("hint").classList.remove("on");paintDialog()}
-function paintDialog(){$("dialogTitle").textContent=dialog.title;$("dialogText").textContent=dialog.lines[dialog.index].replaceAll("{nombre}",pref.name);$("next").textContent=dialog.kind==="sign"?"Seguir caminando →":dialog.index===dialog.lines.length-1?"Continuar ▸":"Siguiente ▸"}
+function showDialog(title,lines,onEnd,kind=""){dialog={title,lines,index:0,onEnd,kind};target=null;keys={};$("dialog").classList.toggle("sign-dialog",kind==="sign");$("dialog").classList.toggle("vn-dialog",kind==="encounter");$("dialog").classList.add("on");$("dialog").scrollTop=0;$("touch").classList.remove("on");$("hint").classList.remove("on");paintDialog()}
+function paintDialog(){$("dialogTitle").textContent=dialog.title;$("dialogText").textContent=dialog.lines[dialog.index].replaceAll("{nombre}",pref.name);$("next").textContent=dialog.kind==="sign"?"Seguir caminando →":dialog.kind==="encounter"?(dialog.index===dialog.lines.length-1?"Leer la carta ♡":"Siguiente ▸"):dialog.index===dialog.lines.length-1?"Continuar ▸":"Siguiente ▸"}
 function nextDialog(){if(!dialog)return;dialog.index++;if(dialog.index>=dialog.lines.length){let cb=dialog.onEnd;dialog=null;$("dialog").classList.remove("on");if(cb)cb();if(phase==="play")gameUI(true)}else paintDialog()}
 $("next").onclick=nextDialog;
 function nearest(){let near=signs.filter(s=>Math.hypot(s.x-player.x,s.y-player.y)<49).sort((a,b)=>Math.hypot(a.x-player.x,a.y-player.y)-Math.hypot(b.x-player.x,b.y-player.y))[0];return near||null}
@@ -804,7 +846,7 @@ function interact(){
  if(dialog){nextDialog();return}if(phase!=="play")return;
  if(finished){openLetter();return}
  let s=nearest();if(s){read.add(s.i);updProgress();showDialog("Cartel "+(s.i+1)+" de "+signs.length,[CONTENT.signs[s.i]],null,"sign");return}
- if(nearPicnic()){showDialog("Divian",CONTENT.encounter,()=>openLetter());return}
+ if(nearPicnic()){showDialog("Divian",CONTENT.encounter,()=>openLetter(),"encounter");return}
 }
 $("action").onclick=interact;
 function openLetter(){letterOpened=true;phase="letter";gameUI(false);$("letterName").textContent=pref.name;$("letterBody").replaceChildren();for(let text of CONTENT.letter){const p=document.createElement("p");p.textContent=text;$("letterBody").append(p)}$("signature").textContent=CONTENT.signature;setScreen("letter")}
