@@ -1,6 +1,6 @@
 # Un mensaje para ti
 
-Minijuego web original de fin de año. Versión 0.21.
+Minijuego web original de fin de año. Versión 0.22.
 
 ## Probar
 El juego está en `index.html`. No necesita instalar dependencias ni ejecutar un servidor: descarga el repositorio completo y abre el archivo en el navegador. La ilustración de portada está en assets/daya-divian-v05.webp.
@@ -14,6 +14,9 @@ Al comienzo del script dentro de `index.html`, el objeto `CONTENT` contiene seis
 
 ## Mensaje después del vestidor (v0.21)
 Al iniciar aventura se prepara el personaje y aparece una ventana de chat retro con tres mensajes de Divian (`CONTENT.intro`). «Ir a buscar mi carta» inicia el recorrido sin alterar el atuendo; «Volver al vestidor» permite editar la selección guardada.
+
+## Carteles del sendero (v0.22)
+Los seis carteles contienen mensajes personales de Divian (`CONTENT.signs`). Al acercarse se abre una ventana de chat retro con la misma paleta y decoración pixel art que la bienvenida. «Seguir caminando» cierra el mensaje; se conserva el contador, la relectura y la interacción original del picnic.
 
 ## Compartir
 Antes de enviar el enlace, sustituir el contenido provisional, revisar la experiencia y publicar la rama main mediante un servicio de hosting estático, por ejemplo GitHub Pages. El repositorio está conectado a Netlify. Aunque el repositorio sea privado, el sitio publicado puede ser accesible mediante su enlace; no almacenar contenido confidencial en archivos públicos del sitio.
