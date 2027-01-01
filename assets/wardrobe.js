@@ -1,5 +1,5 @@
-/* Catálogo editable del vestidor de Daya — versión 0.12.
- * 50 peinados, 20 accesorios de cabello, 10 camisas, 16 collares y 11 partes de abajo suministrados por Divian.
+/* Catálogo editable del vestidor de Daya — versión 0.13.
+ * 50 peinados, 20 accesorios de cabello, 10 camisas, 16 collares, 11 partes de abajo y 10 medias.
  * Cada item: {id:"id-unico",label:"Nombre",src:"assets/wardrobe/item.webp",
  * thumbnail:"assets/wardrobe/miniatura.webp", backSrc:"assets/wardrobe/pelo-trasero.webp"}
  * thumbnail y backSrc son opcionales; backSrc se usa con peinados que tienen parte trasera.
@@ -750,6 +750,67 @@ window.DAYA_WARDROBE={
   }
 ],
  shoes:[],
- socks:[],
+ socks:[
+  {
+    "id": "01_encaje_marfil",
+    "label": "Medias de encaje floral marfil",
+    "src": "assets/wardrobe/socks/01_encaje_marfil/01_encaje_marfil_delante.png",
+    "thumbnail": "assets/wardrobe/socks/01_encaje_marfil/01_encaje_marfil_icono.png"
+  },
+  {
+    "id": "02_calentadores_crema_volantes",
+    "label": "Calentadores de punto crema con volantes",
+    "src": "assets/wardrobe/socks/02_calentadores_crema_volantes/02_calentadores_crema_volantes_delante.png",
+    "thumbnail": "assets/wardrobe/socks/02_calentadores_crema_volantes/02_calentadores_crema_volantes_icono.png"
+  },
+  {
+    "id": "03_encaje_burdeos",
+    "label": "Medias de encaje floral burdeos",
+    "src": "assets/wardrobe/socks/03_encaje_burdeos/03_encaje_burdeos_delante.png",
+    "thumbnail": "assets/wardrobe/socks/03_encaje_burdeos/03_encaje_burdeos_icono.png"
+  },
+  {
+    "id": "04_menta_estrellas_rojas",
+    "label": "Medias menta con estrellas rojas",
+    "src": "assets/wardrobe/socks/04_menta_estrellas_rojas/04_menta_estrellas_rojas_delante.png",
+    "thumbnail": "assets/wardrobe/socks/04_menta_estrellas_rojas/04_menta_estrellas_rojas_icono.png"
+  },
+  {
+    "id": "05_encaje_lavanda",
+    "label": "Medias de encaje lavanda",
+    "src": "assets/wardrobe/socks/05_encaje_lavanda/05_encaje_lavanda_delante.png",
+    "thumbnail": "assets/wardrobe/socks/05_encaje_lavanda/05_encaje_lavanda_icono.png"
+  },
+  {
+    "id": "06_encaje_rosa",
+    "label": "Medias de encaje rosa empolvado",
+    "src": "assets/wardrobe/socks/06_encaje_rosa/06_encaje_rosa_delante.png",
+    "thumbnail": "assets/wardrobe/socks/06_encaje_rosa/06_encaje_rosa_icono.png"
+  },
+  {
+    "id": "07_blancas_muslo_lazos_negros",
+    "label": "Medias blancas altas con lazos negros",
+    "src": "assets/wardrobe/socks/07_blancas_muslo_lazos_negros/07_blancas_muslo_lazos_negros_delante.png",
+    "thumbnail": "assets/wardrobe/socks/07_blancas_muslo_lazos_negros/07_blancas_muslo_lazos_negros_icono.png"
+  },
+  {
+    "id": "08_rodilla_menta_encaje",
+    "label": "Medias de encaje menta hasta la rodilla",
+    "src": "assets/wardrobe/socks/08_rodilla_menta_encaje/08_rodilla_menta_encaje_delante.png",
+    "thumbnail": "assets/wardrobe/socks/08_rodilla_menta_encaje/08_rodilla_menta_encaje_icono.png"
+  },
+  {
+    "id": "09_burdeos_lisas",
+    "label": "Medias lisas burdeos",
+    "src": "assets/wardrobe/socks/09_burdeos_lisas/09_burdeos_lisas_delante.png",
+    "thumbnail": "assets/wardrobe/socks/09_burdeos_lisas/09_burdeos_lisas_icono.png"
+  },
+  {
+    "id": "10_turquesa_espirales",
+    "label": "Medias turquesa con espirales negras",
+    "src": "assets/wardrobe/socks/10_turquesa_espirales/10_turquesa_espirales_delante.png",
+    "thumbnail": "assets/wardrobe/socks/10_turquesa_espirales/10_turquesa_espirales_icono.png"
+  }
+],
  dress:[]
 };
